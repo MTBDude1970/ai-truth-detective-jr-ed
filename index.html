@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The AI Truth Detective | CyplexAI Junior Edition</title>
+  <meta name="description" content="Learn critical thinking skills for AI. A CyplexAI Junior Edition course teaching 6th graders to spot AI slop, question AI outputs, and think WITH AI.">
+  <meta name="author" content="CyplexAI">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- © 2026 CyplexAI. All Rights Reserved. Proprietary course content. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       © 2026 CyplexAI. All Rights Reserved.
+       AI Truth Detective | Junior Edition
+       ============================================================ */
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --c-primary:#1b2a4a;
+      --c-primary-light:#2c4470;
+      --c-accent:#e8913a;
+      --c-accent-hover:#d17e2e;
+      --c-surface:#ffffff;
+      --c-surface-alt:#f0f2f7;
+      --c-surface-warm:#f7f8fc;
+      --c-text:#2c2c2c;
+      --c-text-light:#6b6b6b;
+      --c-text-on-primary:#ffffff;
+      --c-border:#dce0ea;
+      --c-success:#2f8a5c;
+      --c-error:#c44b4b;
+      --c-progress-bg:#dce0ea;
+      --c-detective:#f0c850;
+      --c-detective-glow:rgba(240,200,80,0.15);
+      --f-heading:'DM Serif Display',Georgia,serif;
+      --f-body:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;
+      --f-mono:'JetBrains Mono','Fira Code',monospace;
+    }
+
+    .course-shell{display:flex;min-height:100vh;background:var(--c-surface-warm);font-family:var(--f-body);color:var(--c-text);line-height:1.65}
+
+    /* ---- SIDEBAR ---- */
+    .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--c-primary);color:var(--c-text-on-primary);display:flex;flex-direction:column;z-index:100;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+    .sidebar.collapsed{transform:translateX(-280px)}
+    .sidebar-header{padding:28px 24px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .sidebar-brand{font-family:var(--f-heading);font-size:15px;letter-spacing:.03em;opacity:.7;margin-bottom:16px}
+    .sidebar-course-title{font-family:var(--f-heading);font-size:20px;line-height:1.3;margin-bottom:8px}
+    .sidebar-meta{font-size:13px;opacity:.6;display:flex;align-items:center;gap:12px}
+    .sidebar-nav{flex:1;overflow-y:auto;padding:16px 0}
+    .sidebar-nav::-webkit-scrollbar{width:3px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:3px}
+    .nav-item{display:flex;align-items:flex-start;gap:12px;padding:12px 24px;cursor:pointer;transition:all .2s ease;border-left:3px solid transparent;position:relative}
+    .nav-item:hover{background:rgba(255,255,255,.06)}
+    .nav-item.active{background:rgba(255,255,255,.1);border-left-color:var(--c-accent)}
+    .nav-item.completed .nav-dot{background:var(--c-accent)}
+    .nav-dot{width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.4);margin-top:5px;flex-shrink:0;transition:all .3s ease;background:transparent;font-size:9px;display:flex;align-items:center;justify-content:center}
+    .nav-item.active .nav-dot{border-color:var(--c-accent);box-shadow:0 0 0 3px rgba(232,145,58,.25)}
+    .nav-label{font-size:14px;font-weight:500;line-height:1.4;opacity:.85}
+    .nav-item.active .nav-label{opacity:1;font-weight:600}
+    .nav-item.locked{cursor:default;opacity:.4}
+    .nav-item.locked:hover{background:transparent}
+    .nav-item.locked .nav-dot{border-color:transparent}
+    .sidebar-footer{padding:16px 24px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;opacity:.5}
+    .sidebar-progress-bar{height:3px;background:rgba(255,255,255,.15);margin-bottom:8px;border-radius:3px;overflow:hidden}
+    .sidebar-progress-fill{height:100%;background:var(--c-accent);transition:width .5s cubic-bezier(.4,0,.2,1);border-radius:3px}
+
+    /* ---- TOGGLE ---- */
+    .sidebar-toggle{position:fixed;top:18px;left:280px;z-index:101;width:36px;height:36px;border-radius:0 8px 8px 0;background:var(--c-primary);color:var(--c-text-on-primary);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .35s cubic-bezier(.4,0,.2,1);box-shadow:2px 2px 8px rgba(0,0,0,.15)}
+    .sidebar-toggle.shifted{left:0;border-radius:0 8px 8px 0}
+
+    /* ---- MAIN ---- */
+    .main-content{flex:1;margin-left:280px;transition:margin-left .35s cubic-bezier(.4,0,.2,1)}
+    .main-content.expanded{margin-left:0}
+
+    /* ---- PROGRESS BAR (TOP) ---- */
+    .top-progress{position:fixed;top:0;right:0;left:280px;height:4px;background:var(--c-progress-bg);z-index:90;transition:left .35s cubic-bezier(.4,0,.2,1)}
+    .top-progress.expanded{left:0}
+    .top-progress-fill{height:100%;background:linear-gradient(90deg,var(--c-accent),var(--c-detective));transition:width .3s ease}
+
+    /* ---- HERO ---- */
+    .course-hero{background:linear-gradient(135deg,#0f1d35 0%,var(--c-primary) 40%,var(--c-primary-light) 100%);color:var(--c-text-on-primary);padding:80px 60px 70px;position:relative;overflow:hidden}
+    .course-hero::before{content:'';position:absolute;top:-30%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(240,200,80,.1) 0%,transparent 70%);border-radius:50%}
+    .course-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to top,var(--c-surface-warm),transparent)}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(240,200,80,.15);border:1px solid rgba(240,200,80,.3);color:var(--c-detective);padding:6px 16px;border-radius:20px;font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+    .hero-eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-bottom:16px}
+    .hero-title{font-family:var(--f-heading);font-size:clamp(32px,4vw,48px);line-height:1.15;margin-bottom:16px;max-width:600px}
+    .hero-subtitle{font-size:18px;opacity:.8;max-width:520px;line-height:1.6;margin-bottom:28px}
+    .hero-meta-row{display:flex;gap:24px;font-size:14px;opacity:.7}
+    .hero-meta-item{display:flex;align-items:center;gap:6px}
+
+    /* ---- LESSON ---- */
+    .lesson-section{padding:0 0 20px}
+    .lesson-enter{animation:lessonFadeIn .6s ease both}
+    @keyframes lessonFadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    .lesson-header{padding:50px 60px 30px;position:relative}
+    .lesson-number{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--c-accent);margin-bottom:8px;font-weight:500}
+    .lesson-title{font-family:var(--f-heading);font-size:clamp(26px,3vw,36px);color:var(--c-primary);line-height:1.2}
+    .lesson-divider{width:50px;height:3px;background:var(--c-accent);margin-top:16px;border-radius:2px}
+
+    /* ---- CONTINUE ---- */
+    .lesson-continue-wrapper{max-width:760px;margin:0 auto;padding:20px 60px 0;text-align:center}
+    .lesson-continue-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,var(--c-accent),var(--c-accent-hover));color:#fff;border:none;border-radius:12px;font-family:var(--f-body);font-size:16px;font-weight:600;cursor:pointer;transition:all .25s ease;box-shadow:0 4px 14px rgba(232,145,58,.3)}
+    .lesson-continue-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,145,58,.4)}
+    .lesson-continue-btn:active{transform:translateY(0)}
+    .continue-arrow{font-size:18px;transition:transform .2s ease}
+    .lesson-continue-btn:hover .continue-arrow{transform:translateX(4px)}
+    .lesson-continue-finish{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;background:var(--c-surface);border:2px solid var(--c-success);color:var(--c-success);border-radius:12px;font-family:var(--f-body);font-size:16px;font-weight:600}
+    .lesson-end-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--c-border),transparent);margin-top:48px}
+
+    /* ---- BLOCKS (shared) ---- */
+    .block-container{max-width:760px;margin:0 auto;padding:0 60px 36px;opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .block-container.visible{opacity:1;transform:translateY(0)}
+
+    /* ---- TEXT ---- */
+    .block-text h3{font-family:var(--f-heading);font-size:24px;color:var(--c-primary);margin-bottom:14px;line-height:1.3}
+    .block-text p{font-size:17px;line-height:1.75;color:var(--c-text)}
+
+    /* ---- CALLOUT ---- */
+    .block-callout{background:var(--c-surface);border-radius:12px;padding:28px 30px;border-left:4px solid var(--c-accent);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+    .block-callout.style-framework{border-left-color:var(--c-primary);background:linear-gradient(135deg,var(--c-surface),#f0f4f8)}
+    .block-callout.style-action{border-left-color:var(--c-success);background:linear-gradient(135deg,#f6faf7,#edf5ef)}
+    .callout-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .callout-icon{font-size:22px}
+    .callout-heading{font-family:var(--f-heading);font-size:18px;color:var(--c-primary)}
+    .callout-body{font-size:16px;line-height:1.7;color:var(--c-text)}
+
+    /* ---- ACCORDION ---- */
+    .block-accordion h3{font-family:var(--f-heading);font-size:22px;color:var(--c-primary);margin-bottom:18px}
+    .accordion-item{background:var(--c-surface);border-radius:10px;margin-bottom:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04);border:1px solid var(--c-border);transition:border-color .2s ease}
+    .accordion-item.open{border-color:var(--c-accent)}
+    .accordion-trigger{width:100%;padding:18px 22px;background:none;border:none;font-family:var(--f-body);font-size:16px;font-weight:600;color:var(--c-text);cursor:pointer;display:flex;align-items:center;justify-content:space-between;text-align:left;transition:color .2s ease}
+    .accordion-trigger:hover{color:var(--c-accent)}
+    .accordion-chevron{font-size:18px;transition:transform .3s ease;color:var(--c-accent);flex-shrink:0;margin-left:12px}
+    .accordion-item.open .accordion-chevron{transform:rotate(180deg)}
+    .accordion-panel{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1),padding .35s ease;padding:0 22px}
+    .accordion-item.open .accordion-panel{max-height:600px;padding:0 22px 20px}
+    .accordion-panel p{font-size:15px;line-height:1.7;color:var(--c-text-light)}
+
+    /* ---- TABS (accordion-style) ---- */
+    .block-tabs h3{font-family:var(--f-heading);font-size:22px;color:var(--c-primary);margin-bottom:18px}
+    .tab-acc-item{background:var(--c-surface);border-radius:10px;margin-bottom:8px;overflow:hidden;border:1px solid var(--c-border);box-shadow:0 1px 4px rgba(0,0,0,.04);transition:border-color .2s ease}
+    .tab-acc-item.open{border-color:var(--c-accent)}
+    .tab-acc-trigger{width:100%;padding:18px 22px;background:none;border:none;font-family:var(--f-body);font-size:16px;font-weight:600;color:var(--c-text);cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;transition:color .2s ease}
+    .tab-acc-trigger:hover{color:var(--c-accent)}
+    .tab-acc-icon{font-size:20px;flex-shrink:0}
+    .tab-acc-label{flex:1}
+    .tab-acc-chevron{font-size:18px;transition:transform .3s ease;color:var(--c-accent);flex-shrink:0;margin-left:8px}
+    .tab-acc-item.open .tab-acc-chevron{transform:rotate(180deg)}
+    .tab-acc-panel{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1),padding .35s ease;padding:0 22px}
+    .tab-acc-item.open .tab-acc-panel{max-height:600px;padding:0 22px 20px}
+    .tab-acc-panel p{font-size:15px;line-height:1.7;color:var(--c-text-light);margin-bottom:14px}
+    .tab-highlight{display:inline-block;background:linear-gradient(135deg,rgba(232,145,58,.12),rgba(232,145,58,.06));border:1px solid rgba(232,145,58,.25);color:var(--c-accent-hover);padding:8px 16px;border-radius:8px;font-size:14px;font-weight:600;font-family:var(--f-mono)}
+
+    /* ---- NUMBERED LIST ---- */
+    .block-numbered h3{font-family:var(--f-heading);font-size:22px;color:var(--c-primary);margin-bottom:24px}
+    .numbered-item{display:flex;gap:20px;margin-bottom:24px;align-items:flex-start}
+    .numbered-circle{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--c-primary),var(--c-primary-light));color:var(--c-text-on-primary);display:flex;align-items:center;justify-content:center;font-family:var(--f-heading);font-size:20px;flex-shrink:0}
+    .numbered-content{flex:1;padding-top:2px}
+    .numbered-content h4{font-family:var(--f-body);font-size:17px;font-weight:700;color:var(--c-primary);margin-bottom:6px}
+    .numbered-content p{font-size:15px;line-height:1.7;color:var(--c-text-light)}
+
+    /* ---- CARDS ---- */
+    .block-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+    .content-card{background:var(--c-surface);border-radius:12px;padding:26px;border:1px solid var(--c-border);box-shadow:0 2px 8px rgba(0,0,0,.03);transition:all .3s ease;display:flex;flex-direction:column}
+    .content-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--c-accent)}
+    .card-icon{font-size:30px;margin-bottom:14px}
+    .card-title{font-family:var(--f-heading);font-size:18px;color:var(--c-primary);margin-bottom:8px}
+    .card-body{font-size:14px;line-height:1.65;color:var(--c-text-light);flex:1;margin-bottom:14px}
+    .card-metric{font-family:var(--f-mono);font-size:13px;font-weight:500;color:var(--c-accent);background:rgba(232,145,58,.08);padding:6px 12px;border-radius:6px;display:inline-block}
+
+    /* ---- FLIP CARDS ---- */
+    .block-flip-cards h3{font-family:var(--f-heading);font-size:22px;color:var(--c-primary);margin-bottom:6px}
+    .block-flip-cards .flip-subheading{font-size:15px;color:var(--c-text-light);margin-bottom:24px;line-height:1.5}
+    .flip-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .flip-card-wrapper{perspective:1000px;cursor:pointer;position:relative}
+    .flip-card-inner{position:relative;width:100%;transition:transform .6s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+    .flip-card-wrapper.flipped .flip-card-inner{transform:rotateY(180deg)}
+    .flip-card-face{width:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;padding:28px 24px;box-sizing:border-box}
+    .flip-card-back{position:absolute;top:0;left:0;width:100%;min-height:100%;transform:rotateY(180deg)}
+    .flip-card-front{position:relative;background:linear-gradient(145deg,#f0f2f7,#f7f8fc);border:2px solid var(--c-border)}
+    .flip-card-back{background:linear-gradient(145deg,#edf7f0,#f0faf3);border:2px solid #b4d9be}
+    .flip-card-back.flip-false{background:linear-gradient(145deg,#fdf0f0,#fff5f5);border:2px solid #e8c4c4}
+    .flip-card-back.flip-false .flip-label{background:rgba(196,75,75,.12);color:#a33}
+    .flip-label{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:5px 12px;border-radius:6px;margin-bottom:18px;align-self:flex-start}
+    .flip-card-front .flip-label{background:rgba(27,42,74,.1);color:var(--c-primary)}
+    .flip-card-back .flip-label{background:rgba(58,138,92,.12);color:#2a6b42}
+    .flip-label-icon{font-size:13px;font-weight:700}
+    .flip-card-text{font-size:15px;line-height:1.65;color:var(--c-text);flex:1}
+    .flip-card-front .flip-card-text{font-size:18px;font-family:var(--f-heading);color:var(--c-primary);display:flex;align-items:center;line-height:1.4}
+    .flip-hint{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.5;margin-top:14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+    .flip-hint-icon{display:inline-block;transition:transform .3s ease}
+    .flip-card-wrapper:hover .flip-hint-icon{transform:rotateY(30deg)}
+
+    /* ---- KNOWLEDGE CHECK ---- */
+    .quiz-question-card{background:var(--c-surface);border-radius:14px;padding:32px;margin-bottom:24px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+    .quiz-q-number{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-accent);margin-bottom:10px;font-weight:500}
+    .quiz-q-text{font-family:var(--f-heading);font-size:20px;color:var(--c-primary);margin-bottom:6px;line-height:1.35}
+    .quiz-q-hint{font-size:13px;color:var(--c-text-light);margin-bottom:18px;font-style:italic}
+    .quiz-options{display:flex;flex-direction:column;gap:10px}
+    .quiz-option{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--c-surface-alt);border:2px solid transparent;border-radius:10px;cursor:pointer;transition:all .2s ease;font-family:var(--f-body);font-size:15px;text-align:left;width:100%;color:var(--c-text)}
+    .quiz-option:hover:not(.answered){background:var(--c-surface);border-color:var(--c-accent)}
+    .quiz-option.checked:not(.answered){background:var(--c-surface);border-color:var(--c-accent)}
+    .quiz-option.selected.correct{background:#edf7f0;border-color:var(--c-success);color:#2a6b42}
+    .quiz-option.selected.incorrect{background:#fdf0f0;border-color:var(--c-error);color:#8b3a3a}
+    .quiz-option.answered.show-correct{background:#edf7f0;border-color:var(--c-success)}
+    .quiz-option.answered{cursor:default}
+    .quiz-radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--c-border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s ease;font-size:13px}
+    .quiz-checkbox{width:22px;height:22px;border-radius:6px;border:2px solid var(--c-border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s ease;font-size:13px}
+    .quiz-option.checked:not(.answered) .quiz-checkbox{border-color:var(--c-accent);background:var(--c-accent);color:#fff}
+    .quiz-option.selected.correct .quiz-radio,.quiz-option.selected.correct .quiz-checkbox{border-color:var(--c-success);background:var(--c-success);color:#fff}
+    .quiz-option.selected.incorrect .quiz-radio,.quiz-option.selected.incorrect .quiz-checkbox{border-color:var(--c-error);background:var(--c-error);color:#fff}
+    .quiz-option.answered.show-correct .quiz-radio,.quiz-option.answered.show-correct .quiz-checkbox{border-color:var(--c-success);background:var(--c-success);color:#fff}
+    .quiz-submit-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:12px 28px;background:linear-gradient(135deg,var(--c-accent),var(--c-accent-hover));color:#fff;border:none;border-radius:10px;font-family:var(--f-body);font-size:15px;font-weight:600;cursor:pointer;transition:all .2s ease;box-shadow:0 3px 10px rgba(232,145,58,.25)}
+    .quiz-submit-btn:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(232,145,58,.35)}
+    .quiz-submit-btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+    .quiz-feedback{margin-top:16px;padding:16px 20px;border-radius:10px;font-size:15px;line-height:1.6;animation:fadeSlideIn .3s ease}
+    .quiz-feedback.correct{background:#edf7f0;border-left:4px solid var(--c-success);color:#2a6b42}
+    .quiz-feedback.incorrect{background:#fdf0f0;border-left:4px solid var(--c-error);color:#8b3a3a}
+    .quiz-feedback.partial{background:#fef9ef;border-left:4px solid var(--c-accent);color:#7a5a20}
+
+    /* ---- CHALLENGE BLOCK ---- */
+    .block-challenge{background:linear-gradient(135deg,#f6faf7,#edf5ef);border:2px solid var(--c-success);border-radius:14px;padding:32px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+    .challenge-header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+    .challenge-icon{font-size:28px}
+    .challenge-title{font-family:var(--f-heading);font-size:22px;color:var(--c-primary)}
+    .challenge-intro{font-size:16px;line-height:1.7;color:var(--c-text);margin-bottom:24px}
+    .challenge-step{background:var(--c-surface);border-radius:10px;padding:22px;margin-bottom:12px;border:1px solid var(--c-border);transition:border-color .2s ease}
+    .challenge-step.active-step{border-color:var(--c-accent)}
+    .challenge-step-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .challenge-step-num{width:32px;height:32px;border-radius:50%;background:var(--c-surface-alt);color:var(--c-text-light);display:flex;align-items:center;justify-content:center;font-family:var(--f-heading);font-size:16px;flex-shrink:0;transition:all .2s ease}
+    .challenge-step.active-step .challenge-step-num{background:var(--c-accent);color:#fff}
+    .challenge-step.done-step .challenge-step-num{background:var(--c-success);color:#fff}
+    .challenge-step-label{font-family:var(--f-body);font-size:16px;font-weight:600;color:var(--c-primary)}
+    .challenge-step-body{font-size:15px;line-height:1.7;color:var(--c-text-light);margin-bottom:14px;padding-left:44px}
+    .challenge-textarea{width:100%;min-height:100px;padding:14px 18px;border:2px solid var(--c-border);border-radius:10px;font-family:var(--f-body);font-size:15px;line-height:1.6;color:var(--c-text);resize:vertical;transition:border-color .2s ease;margin-left:44px;width:calc(100% - 44px);background:var(--c-surface-warm)}
+    .challenge-textarea:focus{outline:none;border-color:var(--c-accent)}
+    .challenge-textarea::placeholder{color:var(--c-text-light);opacity:.6}
+    .challenge-complete-btn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;margin-left:44px;padding:12px 24px;background:linear-gradient(135deg,var(--c-success),#2d7a4a);color:#fff;border:none;border-radius:10px;font-family:var(--f-body);font-size:15px;font-weight:600;cursor:pointer;transition:all .2s ease}
+    .challenge-complete-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(58,138,92,.3)}
+    .challenge-done-msg{margin-top:20px;padding:20px;background:linear-gradient(135deg,var(--c-primary),var(--c-primary-light));border-radius:10px;text-align:center;color:#fff;font-size:16px;font-weight:600;animation:fadeSlideIn .3s ease}
+
+    /* ---- MIDPOINT BADGE ---- */
+    .midpoint-badge{background:linear-gradient(135deg,var(--c-primary),var(--c-primary-light));border-radius:14px;padding:32px;text-align:center;color:var(--c-text-on-primary);margin-top:20px;animation:fadeSlideIn .4s ease}
+    .midpoint-badge-icon{font-size:48px;margin-bottom:12px;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
+    .midpoint-badge-title{font-family:var(--f-heading);font-size:24px;margin-bottom:8px}
+    .midpoint-badge-msg{font-size:15px;opacity:.85;max-width:400px;margin:0 auto;line-height:1.6}
+    .quiz-score-summary{background:linear-gradient(135deg,var(--c-primary),var(--c-primary-light));border-radius:14px;padding:36px;text-align:center;color:var(--c-text-on-primary);margin-top:8px}
+    .score-label{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+    .score-value{font-family:var(--f-heading);font-size:48px;margin-bottom:8px}
+    .score-message{font-size:16px;opacity:.85;max-width:400px;margin:0 auto}
+    .score-badge{display:inline-block;margin-top:18px;padding:8px 24px;background:var(--c-detective);color:var(--c-primary);border-radius:24px;font-weight:700;font-size:14px}
+
+    /* ---- COURSE COMPLETE ---- */
+    .course-complete{text-align:center;padding:70px 40px 80px;max-width:600px;margin:0 auto}
+    .brain-container{position:relative;width:160px;height:160px;margin:0 auto 30px}
+    .brain-emoji{font-size:100px;line-height:160px;display:block;animation:brainGrow 2s cubic-bezier(.175,.885,.32,1.275) forwards,brainGlow 2s ease-in-out 2s infinite alternate}
+    @keyframes brainGrow{0%{transform:scale(.2);opacity:0;filter:brightness(1)}50%{opacity:1}80%{transform:scale(1.15);filter:brightness(1.2)}100%{transform:scale(1);filter:brightness(1)}}
+    @keyframes brainGlow{0%{filter:drop-shadow(0 0 8px rgba(232,145,58,.3)) drop-shadow(0 0 20px rgba(232,145,58,.1));transform:scale(1)}100%{filter:drop-shadow(0 0 20px rgba(232,145,58,.7)) drop-shadow(0 0 50px rgba(232,145,58,.3)) drop-shadow(0 0 80px rgba(232,145,58,.15));transform:scale(1.08)}}
+    .brain-ring{position:absolute;top:50%;left:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:3px solid transparent;animation:ringExpand 2s cubic-bezier(.175,.885,.32,1.275) forwards}
+    .brain-ring:nth-child(2){animation-delay:.3s}
+    .brain-ring:nth-child(3){animation-delay:.6s}
+    @keyframes ringExpand{0%{transform:scale(.3);opacity:0;border-color:rgba(232,145,58,.6)}60%{opacity:.8}100%{transform:scale(1.8);opacity:0;border-color:rgba(232,145,58,0)}}
+    .complete-tagline{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--c-accent);margin-bottom:12px;opacity:0;animation:fadeSlideIn .5s ease 2.2s forwards}
+    .complete-heading{font-family:var(--f-heading);font-size:32px;color:var(--c-primary);margin-bottom:16px;opacity:0;animation:fadeSlideIn .5s ease 2.4s forwards}
+    .complete-text{font-size:17px;color:var(--c-text-light);line-height:1.7;margin-bottom:8px;opacity:0;animation:fadeSlideIn .5s ease 2.6s forwards}
+    .complete-badge-row{display:flex;justify-content:center;gap:16px;margin-top:24px;flex-wrap:wrap;opacity:0;animation:fadeSlideIn .5s ease 2.8s forwards}
+    .complete-badge-item{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:linear-gradient(135deg,var(--c-primary),var(--c-primary-light));color:#fff;border-radius:24px;font-size:13px;font-weight:600}
+    .complete-badge-item span{font-size:18px}
+    .complete-copyright{font-family:var(--f-mono);font-size:11px;color:var(--c-text-light);opacity:0;margin-top:36px;line-height:1.8;animation:fadeSlideIn .5s ease 3s forwards}
+
+    /* ---- MATCHING QUESTION (drop zone layout) ---- */
+    .match-rows{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+    .match-row{display:flex;align-items:stretch;gap:12px}
+    .match-term{flex:0 0 38%;padding:14px 18px;background:var(--c-primary);color:#fff;border-radius:10px;font-family:var(--f-body);font-size:15px;font-weight:600;display:flex;align-items:center;line-height:1.4}
+    .match-dropzone{flex:1;min-height:52px;padding:12px 16px;background:var(--c-surface-alt);border:2px dashed var(--c-border);border-radius:10px;display:flex;align-items:center;justify-content:center;transition:all .2s ease;font-size:14px;color:var(--c-text-light);line-height:1.4}
+    .match-dropzone.drag-over{border-color:var(--c-accent);background:rgba(232,145,58,.06);box-shadow:0 0 0 3px rgba(232,145,58,.12)}
+    .match-dropzone.filled{border-style:solid;border-color:var(--c-accent);background:var(--c-surface);color:var(--c-text);font-weight:500;cursor:pointer;justify-content:space-between}
+    .match-dropzone.filled:hover{border-color:var(--c-accent-hover)}
+    .match-dropzone.correct-match{border-color:var(--c-success);background:#edf7f0;color:#2a6b42}
+    .match-dropzone.wrong-match{border-color:var(--c-error);background:#fdf0f0;color:#8b3a3a}
+    .match-remove{font-size:16px;opacity:.5;transition:opacity .2s;cursor:pointer;margin-left:8px;flex-shrink:0}
+    .match-remove:hover{opacity:1}
+    .match-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .match-bank-label{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c-text-light);margin-bottom:8px;font-weight:500;width:100%}
+    .match-bank-item{padding:10px 16px;background:var(--c-surface);border:2px solid var(--c-border);border-radius:10px;cursor:grab;transition:all .2s ease;font-family:var(--f-body);font-size:14px;color:var(--c-text);line-height:1.4;user-select:none}
+    .match-bank-item:hover{border-color:var(--c-accent);transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.08)}
+    .match-bank-item:active{cursor:grabbing}
+    .match-bank-item.selected-bank{border-color:var(--c-accent);background:rgba(232,145,58,.08);box-shadow:0 0 0 3px rgba(232,145,58,.15)}
+    .match-bank-item.used{opacity:.3;pointer-events:none;border-style:dashed}
+    .match-bank-item.answered{pointer-events:none}
+    .match-hint{font-family:var(--f-body);font-size:13px;color:var(--c-text-light);font-style:italic;margin-top:12px}
+
+    /* ---- FILL IN BLANK (word bank) ---- */
+    .fill-blank-sentence{font-size:20px;line-height:1.8;color:var(--c-text);margin-bottom:24px;font-family:var(--f-heading);text-align:center;padding:20px 0}
+    .fill-blank-slot{display:inline-block;border-bottom:3px solid var(--c-accent);min-width:160px;text-align:center;padding:4px 12px;margin:0 4px;transition:all .2s ease}
+    .fill-blank-slot.filled{color:var(--c-accent);font-weight:700;border-bottom-color:var(--c-accent)}
+    .fill-blank-slot.correct-slot{color:var(--c-success);border-bottom-color:var(--c-success)}
+    .fill-blank-slot.wrong-slot{color:var(--c-error);border-bottom-color:var(--c-error)}
+    .fill-blank-slot.empty{color:var(--c-text-light);font-weight:400}
+    .fill-bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px}
+    .fill-bank-item{padding:12px 24px;background:var(--c-surface);border:2px solid var(--c-border);border-radius:10px;cursor:pointer;transition:all .2s ease;font-family:var(--f-body);font-size:16px;font-weight:600;color:var(--c-text)}
+    .fill-bank-item:hover:not(.used):not(.answered){border-color:var(--c-accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+    .fill-bank-item.chosen{border-color:var(--c-accent);background:rgba(232,145,58,.1);color:var(--c-accent)}
+    .fill-bank-item.correct-word{border-color:var(--c-success);background:#edf7f0;color:#2a6b42}
+    .fill-bank-item.wrong-word{border-color:var(--c-error);background:#fdf0f0;color:#8b3a3a;text-decoration:line-through}
+    .fill-bank-item.answered{pointer-events:none}
+
+    /* ---- SEQUENCE QUESTION (slot layout) ---- */
+    .seq-layout{display:flex;gap:24px;align-items:flex-start}
+    .seq-slots{flex:1;display:flex;flex-direction:column;gap:8px}
+    .seq-slot{display:flex;align-items:center;gap:12px;min-height:52px}
+    .seq-slot-num{width:36px;height:36px;border-radius:50%;background:var(--c-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--f-heading);font-size:18px;flex-shrink:0}
+    .seq-slot-drop{flex:1;min-height:48px;padding:12px 16px;background:var(--c-surface-alt);border:2px dashed var(--c-border);border-radius:10px;display:flex;align-items:center;transition:all .2s ease;font-family:var(--f-body);font-size:15px;color:var(--c-text-light);justify-content:center}
+    .seq-slot-drop.drag-over{border-color:var(--c-accent);background:rgba(232,145,58,.06);box-shadow:0 0 0 3px rgba(232,145,58,.12)}
+    .seq-slot-drop.filled{border-style:solid;border-color:var(--c-primary);background:var(--c-surface);color:var(--c-text);font-weight:500;cursor:pointer;justify-content:space-between}
+    .seq-slot-drop.filled:hover{border-color:var(--c-accent)}
+    .seq-slot-drop.seq-correct{border-color:var(--c-success);background:#edf7f0;color:#2a6b42}
+    .seq-slot-drop.seq-wrong{border-color:var(--c-error);background:#fdf0f0;color:#8b3a3a}
+    .seq-bank{display:flex;flex-direction:column;gap:8px;flex:0 0 45%}
+    .seq-bank-label{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c-text-light);margin-bottom:4px;font-weight:500}
+    .seq-bank-item{padding:12px 16px;background:var(--c-surface);border:2px solid var(--c-border);border-radius:10px;cursor:grab;transition:all .2s ease;font-family:var(--f-body);font-size:14px;color:var(--c-text);user-select:none}
+    .seq-bank-item:hover:not(.used):not(.answered){border-color:var(--c-accent);transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.08)}
+    .seq-bank-item:active{cursor:grabbing}
+    .seq-bank-item.used{opacity:.3;pointer-events:none;border-style:dashed}
+    .seq-bank-item.answered{pointer-events:none}
+    .seq-remove{font-size:16px;opacity:.5;transition:opacity .2s;cursor:pointer;margin-left:8px;flex-shrink:0}
+    .seq-remove:hover{opacity:1}
+    @media(max-width:700px){.seq-layout{flex-direction:column}.seq-bank{flex:none}}
+
+    @keyframes fadeSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes popIn{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+    @media(max-width:900px){
+      .sidebar{transform:translateX(-280px)}
+      .sidebar.open{transform:translateX(0)}
+      .sidebar-toggle{left:0!important}
+      .sidebar-toggle.sidebar-open{left:280px!important}
+      .main-content{margin-left:0!important}
+      .top-progress{left:0!important}
+      .course-hero{padding:60px 28px 50px}
+      .lesson-header{padding:40px 28px 24px}
+      .block-container{padding:0 28px 30px}
+      .hero-title{font-size:28px}
+      .lesson-continue-wrapper{padding:20px 28px 0}
+      .lesson-continue-btn{font-size:14px;padding:14px 24px}
+      .flip-cards-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .block-cards{grid-template-columns:1fr}
+      .hero-meta-row{flex-direction:column;gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="course-shell" id="app"></div>
+
+  <script>
+  // ============================================================
+  // © 2026 CyplexAI. All Rights Reserved.
+  // The AI Truth Detective - Course Content & Engine
+  // This course content, structure, frameworks, and methodology
+  // are proprietary intellectual property of CyplexAI.
+  // Unauthorized reproduction, distribution, or derivative use
+  // is strictly prohibited.
+  // ============================================================
+
+  const COURSE = {
+    title: "The AI Truth Detective",
+    subtitle: "How to think WITH AI, not just believe everything it says",
+    author: "CyplexAI Junior Edition",
+    estimatedTime: "35 min",
+    lessons: [
+      {
+        id: "lesson-1",
+        title: "Can You Spot the Lie?",
+        blocks: [
+          { type: "callout", content: { icon: "🤔", style: "insight", heading: "A Question Before We Start", body: "If someone sounds confident and uses specific details, does that mean they're telling the truth? Think about your answer. We're about to put it to the test." }},
+          { type: "text", content: { heading: "Before We Teach You Anything: A Challenge", body: "We're going to start this course a little differently. Instead of telling you facts, we want you to figure something out on your own first. Below are three statements that sound like they were written by a very smart, very confident AI. Two are true. One is completely made up. Can you spot the fake?" }},
+          { type: "flip-cards", content: { heading: "Three 'Facts' from AI: Which One Is Fake?", subheading: "Read each statement carefully, decide which one you think is made up, then flip the cards to find out.", cards: [
+            { front: { label: "Statement A", icon: "🔍", text: "Octopuses have three hearts and blue blood." }, back: { label: "TRUE", icon: "✓", text: "This is real! Octopuses really do have three hearts. Two pump blood to the gills, and one pumps it to the rest of the body. Their blood is blue because it contains copper." }},
+            { front: { label: "Statement B", icon: "🔍", text: "The Great Wall of China is the only man-made structure visible from space with the naked eye." }, back: { label: "FALSE", icon: "✗", text: "This is a famous myth that AI loves to repeat! Astronauts have confirmed you actually can't see the Great Wall from space without help. AI stated this confidently, but it was wrong." }},
+            { front: { label: "Statement C", icon: "🔍", text: "Honey never spoils. Archaeologists found 3,000-year-old honey in Egyptian tombs that was still edible." }, back: { label: "TRUE", icon: "✓", text: "This one's real! Honey's low moisture and acidic pH create an environment where bacteria can't grow. The tomb honey was still perfectly preserved." }}
+          ]}},
+          { type: "callout", content: { icon: "🎯", style: "insight", heading: "So... Did You Catch It?", body: "Here's what just happened: all three of those statements were written in the same confident, clear, 'I know what I'm talking about' tone. The fake one sounded just as real as the true ones. That's exactly how AI works. It doesn't know when it's wrong. It just keeps talking like it's right. This is called a 'hallucination,' and it's why you need to become a Truth Detective." }},
+          { type: "text", content: { heading: "Why This Matters for You", body: "AI tools like ChatGPT, Gemini, and Claude can write essays, answer questions, create stories, and explain complicated ideas. They're amazing, and you're going to use them for the rest of your life. But here's what most people never learn: AI doesn't actually understand what's true. It predicts what words should come next based on patterns. Sometimes those patterns create real facts. Sometimes they create very convincing nonsense. Your job isn't to stop using AI. Your job is to think with it, and that starts with knowing when to push back." }},
+          { type: "callout", content: { icon: "🔰", style: "framework", heading: "Your Mission: Become an AI Truth Detective", body: "By the end of this course, you'll have a toolkit that most adults don't have. You'll know how to spot when AI is making stuff up, how to ask better questions so you get better answers, and how to use AI as a real thinking partner instead of just a homework shortcut. You're not just learning about AI. You're learning how to think. That's a superpower." }}
+        ]
+      },
+      {
+        id: "lesson-2",
+        title: "What Is AI Slop?",
+        blocks: [
+          { type: "text", content: { heading: "Let's Start With a Question", body: "Imagine your friend turns in a book report. It's five paragraphs, perfectly spelled, uses big vocabulary words, and covers the main plot points. Sounds good, right? But then you notice: the report mentions a character that doesn't exist in the book. And it says the story takes place in France when it actually takes place in England. Your friend just copied what AI gave them and turned it in without reading it. Here's the question: Is that a good book report?" }},
+          { type: "callout", content: { icon: "🤔", style: "insight", heading: "Think About This First", body: "What went wrong in that situation? Was it the AI's fault for getting things wrong? Or was it your friend's fault for not checking? Or both? Hold your answer. We'll come back to it." }},
+          { type: "text", content: { heading: "Welcome to the World of AI Slop", body: "There's a word for what your friend's book report is: slop. AI slop is content that looks polished on the surface but is lazy, inaccurate, or meaningless underneath. It sounds smart but doesn't actually say anything real. The internet is getting flooded with it. Fake articles, made-up facts, boring essays that all sound the same, and 'answers' that don't actually answer anything. And here's the scary part: it's getting harder to tell the difference between slop and the real thing." }},
+          { type: "tabs", content: { heading: "What Does AI Slop Actually Look Like?", tabs: [
+            { label: "Fake Facts", icon: "🚫", body: "AI sometimes invents facts, statistics, quotes, or even entire books and people that don't exist. It does this with total confidence. If you asked AI 'Who wrote the book The Hidden Garden of Tomorrow?' it might give you an author name, a publication date, and a plot summary for a book that was never written.", highlight: "Slop Signal: Very specific details that you can't verify anywhere else" },
+            { label: "Hollow Words", icon: "💨", body: "Ever read something that sounds fancy but says nothing? Phrases like 'In today's rapidly evolving landscape' or 'It is important to note that there are many factors to consider' are AI slop classics. They fill space without adding meaning. Real thinking is specific. Slop is vague.", highlight: "Slop Signal: Sentences you could delete and lose nothing" },
+            { label: "Confident Errors", icon: "⚠️", body: "The most dangerous kind of slop is when AI states something wrong with absolute confidence. It won't say 'I'm not sure, but...' It'll say 'The answer is...' even when the answer is completely made up. AI never hesitates, never doubts, and never says 'I don't know.' That should make you suspicious.", highlight: "Slop Signal: No uncertainty, no 'maybe,' no alternative explanations" }
+          ]}},
+          { type: "callout", content: { icon: "💡", style: "action", heading: "Back to Your Friend's Book Report", body: "So whose fault was it? Both. AI generated slop. That's what AI does sometimes. But your friend accepted slop, and that's the part you can control. The AI didn't know it was wrong. Your friend could have known, if they'd checked. That's the difference between using AI and thinking with AI." }},
+          { type: "cards", content: { cards: [
+            { icon: "🧟", title: "AI Slop Is Like Fast Food", body: "It's quick, it's easy, it looks like a meal. But if that's all you eat, you're going to have problems. Slop fills the page but starves your brain.", metric: "Easy to spot once you know what to look for" },
+            { icon: "🏆", title: "Real Thinking Is Like Cooking", body: "It takes more effort, you have to choose your ingredients, and sometimes you mess up. But what you make is actually yours, and it's actually good.", metric: "Harder but worth 10x more" }
+          ]}}
+        ]
+      },
+      {
+        id: "lesson-3",
+        title: "Copy-Paste Brain vs. Thinking Brain",
+        blocks: [
+          { type: "text", content: { heading: "A Question Before We Begin", body: "Think about the last time you really learned something. Not memorized it for a test, but actually understood it. How did that happen? Was it because someone handed you the answer? Or was it because you struggled with it, asked questions, maybe got it wrong at first, and then figured it out? Keep that in your head as we talk about two very different ways to use AI." }},
+          { type: "tabs", content: { heading: "Two Ways to Use AI: Same Tool, Totally Different Results", tabs: [
+            { label: "Copy-Paste Brain", icon: "📋", body: "Copy-Paste Brain treats AI like a vending machine. You put in a question, you get out an answer, you paste it into your homework. Done. You didn't learn anything. You didn't think about anything. You just moved words from one screen to another. The scary part? You might get a good grade. But you won't know the material. And the next time you need to think for yourself (in a test, a conversation, a real problem) you'll have nothing.", highlight: "Copy-Paste Brain: 'AI, write my essay about the water cycle.'" },
+            { label: "Thinking Brain", icon: "🧠", body: "Thinking Brain uses AI like a study partner. You already have ideas, maybe rough ones, and you use AI to sharpen them. You ask it questions. You challenge its answers. You say 'That doesn't sound right, explain why.' You bring your own knowledge to the conversation and use AI to go further than you could alone. This is what we call Thinking WITH AI.", highlight: "Thinking Brain: 'I think evaporation starts the water cycle. What am I missing? Push back on my thinking.'" }
+          ]}},
+          { type: "flip-cards", content: { heading: "Can You Tell the Difference?", subheading: "Each card shows how a student used AI. Flip to see if it's Copy-Paste Brain or Thinking Brain.", cards: [
+            { front: { label: "Student A", icon: "?", text: "\"Write a paragraph about why the American Revolution happened.\"" }, back: { label: "Copy-Paste Brain 📋", icon: "✗", text: "This student gave AI all the work. They'll get a paragraph back, but they won't understand WHY the Revolution happened. They can't discuss it, debate it, or build on it." }},
+            { front: { label: "Student B", icon: "?", text: "\"I think the American Revolution was mainly about taxes. What other causes am I forgetting? Which one do historians argue about the most?\"" }, back: { label: "Thinking Brain 🧠", icon: "✓", text: "This student started with their OWN idea, then used AI to test it and go deeper. They'll walk away understanding more causes AND which ones are debated. That's real learning." }},
+            { front: { label: "Student C", icon: "?", text: "\"Give me 10 interesting facts about sharks for my science presentation.\"" }, back: { label: "Copy-Paste Brain 📋", icon: "✗", text: "Sounds harmless, but this student isn't learning. They're collecting. And if any of those 'facts' are hallucinations? They'll present made-up information to their whole class with confidence." }}
+          ]}},
+          { type: "numbered-list", content: { heading: "How to Activate Your Thinking Brain", items: [
+            { title: "Start With What YOU Think", body: "Before you type anything into AI, answer the question yourself first, even if your answer is rough or incomplete. Write down 'Here's what I think...' and then ask AI to help you improve it. This one change makes everything different." },
+            { title: "Tell AI What You Already Know", body: "Give AI context. Say 'I already know that plants need sunlight and water. What I'm confused about is how photosynthesis actually makes energy.' The more you share, the better AI can help with the specific part you're stuck on." },
+            { title: "Ask 'Why?' and 'How Do You Know?'", body: "Don't just accept the first answer. Ask follow-up questions. 'Why is that true? What's the evidence? Are there scientists who disagree?' This is how real researchers think, and it's how you catch AI mistakes." },
+            { title: "Check the Important Stuff", body: "If AI gives you a specific fact, name, date, or statistic, verify it. Search for it yourself. Ask your teacher. Check a textbook. The bigger the claim, the more important it is to confirm." }
+          ]}},
+          { type: "callout", content: { icon: "⚡", style: "framework", heading: "The One-Sentence Rule", body: "Here's a test you can use every time: If your AI prompt is just one sentence with no context, no 'here's what I think,' and no specific details, you're probably in Copy-Paste mode. Thinking Brain prompts are almost always longer, messier, and more personal. That's how you know they're real." }},
+          { type: "text", content: { heading: "Midpoint Check: How's Your Detective Training?", body: "You're halfway through the course. Before we move on to your Truth Detective toolkit, let's make sure the first three lessons are locked in. Get both questions right to earn your Midpoint Badge." }},
+          { type: "midpoint-check", content: {
+            badge: { icon: "🛡️", title: "Halfway There: Slop Spotter", message: "You've proven you can spot AI slop and Copy-Paste Brain. Now let's give you the tools to fight back." },
+            primary: [
+              { type: "single", question: "Your friend uses AI to write their entire history essay without adding any of their own ideas. This is an example of:", options: ["Thinking WITH AI", "AI slop", "Copy-Paste Brain", "A hallucination"], correct: 2, feedback: { correct: "That's right. When you hand all the thinking to AI and just paste the result, that's Copy-Paste Brain. The student didn't learn anything and can't even verify whether the essay is accurate.", incorrect: "This is Copy-Paste Brain. The student let AI do all the thinking and just pasted the output. No ideas of their own, no verification, no learning." }},
+              { type: "multi", question: "Which of the following are signs of AI slop?", hint: "Select all that apply", options: ["Very specific details you can't verify anywhere else", "Sentences that use simple, clear language", "Phrases like 'In today's rapidly evolving landscape'", "Absolute confidence with no uncertainty or 'maybe'", "Short answers that get straight to the point"], correct: [0, 2, 3], feedback: { correct: "You nailed it. Unverifiable details, hollow filler phrases, and overconfidence with zero uncertainty are the three slop signals we covered. Clear language and direct answers are actually signs of good output.", incorrect: "Close. The three slop signals are: specific details you can't verify (fake facts), vague filler phrases like 'rapidly evolving landscape' (hollow words), and absolute confidence with no uncertainty (confident errors). Simple language and short answers are actually good things." }}
+            ],
+            retries: [
+              { type: "single", question: "A student writes 'I think the theme of this book is loneliness, but I'm not sure. Can you help me explore that idea and tell me if I'm missing other themes?' What kind of thinking is this?", options: ["Copy-Paste Brain", "Thinking Brain", "AI slop", "A hallucination"], correct: 1, feedback: { correct: "That's Thinking Brain. The student started with their own idea, admitted uncertainty, and asked AI to help them go deeper. That's exactly how you Think WITH AI.", incorrect: "This is Thinking Brain. The student brought their own idea ('I think the theme is loneliness'), was honest about uncertainty, and asked AI to help them explore further. That's the opposite of Copy-Paste." }},
+              { type: "multi", question: "Which of these AI responses should make you suspicious?", hint: "Select all that apply", options: ["AI says 'I'm not 100% sure, but here's what I found'", "AI gives you a very specific statistic with no source", "AI says 'The answer is...' with total confidence on a debatable topic", "AI explains something in simple, clear language"], correct: [1, 2], feedback: { correct: "Exactly right. Unsourced specific stats and overconfident answers on debatable topics are both red flags. Admitting uncertainty and using clear language are actually good signs.", incorrect: "The red flags are: specific statistics with no source (could be fabricated) and total confidence on debatable topics (real experts acknowledge complexity). AI admitting uncertainty is actually a good sign, and clear language means nothing suspicious on its own." }}
+            ]
+          }}
+        ]
+      },
+      {
+        id: "lesson-4",
+        title: "Your Truth Detective Toolkit",
+        blocks: [
+          { type: "callout", content: { icon: "🤔", style: "insight", heading: "Quick: One Question Only", body: "Imagine you could only ask AI ONE question to figure out whether it's telling the truth. What would you ask? There's no wrong answer here, but hold onto whatever you come up with. By the end of this lesson, you'll have five questions that work better than one." }},
+          { type: "text", content: { heading: "Five Questions That Change Everything", body: "Okay, Truth Detective. You now understand what slop is and the difference between Copy-Paste Brain and Thinking Brain. But you still need practical tools. Here are five questions you can ask about ANY AI output. Memorize them. Write them on a sticky note. Make them automatic. These five questions are your superpower." }},
+          { type: "cards", content: { cards: [
+            { icon: "1️⃣", title: "\"How do you know that?\"", body: "Ask AI where its information comes from. If it can't point to a real source (a real book, a real website, a real study) be suspicious. AI often sounds like it's citing sources when it's actually just making confident guesses.", metric: "Catches: Fake facts & hallucinations" },
+            { icon: "2️⃣", title: "\"What are you not telling me?\"", body: "AI gives you the most common or popular answer, not necessarily the complete one. Ask what it's leaving out. Ask for the other side of the argument. Ask what's controversial or debated. This question turns a simple answer into real understanding.", metric: "Catches: One-sided or incomplete answers" },
+            { icon: "3️⃣", title: "\"Could you be wrong about this?\"", body: "This is the question AI almost never asks itself. When you ask it, AI will often admit that yes, there's uncertainty, or that different sources say different things. If AI suddenly gets less confident when challenged, pay attention. That's a sign the original answer was weaker than it sounded.", metric: "Catches: Overconfident errors" },
+            { icon: "4️⃣", title: "\"Explain it simpler, like I'm teaching it to someone else.\"", body: "If AI can't explain something clearly and simply, one of two things is happening: either the topic is genuinely complex (which is fine) or AI is hiding behind fancy words because it doesn't really 'understand' what it's saying. This question strips away the fluff.", metric: "Catches: Hollow words & vague slop" },
+            { icon: "5️⃣", title: "\"What would someone who disagrees say?\"", body: "This is the most powerful question on the list. It forces AI to give you the opposite perspective. Real thinking requires understanding multiple viewpoints, not just the first one that sounds good. If AI can only give you one side, the answer probably isn't complete.", metric: "Catches: Bias & missing perspectives" }
+          ]}},
+          { type: "callout", content: { icon: "🔰", style: "framework", heading: "The CyplexAI Truth Detective Protocol", body: "You don't have to ask all five questions every time. But make it a habit to ask at least TWO before you trust any important AI output. For homework, projects, research, or anything you're going to share with others, run it through your toolkit first. Think of it like a metal detector: sweep before you dig." }},
+          { type: "accordion", content: { heading: "See It in Action: Real Examples", items: [
+            { title: "Example: Researching a science project on volcanoes", body: "You ask AI: 'Tell me about shield volcanoes.' AI gives you a solid paragraph. Now you apply Question #2: 'What are you not telling me?' AI then mentions that shield volcanoes behave very differently from stratovolcanoes, that most shield volcanoes are underwater, and that the biggest one in the solar system is on Mars. Your project just went from basic to impressive because you asked one follow-up question." },
+            { title: "Example: Writing a persuasive essay", body: "You ask AI to help you argue that school should start later. AI gives you three reasons. Now you apply Question #5: 'What would someone who disagrees say?' AI gives you the counterarguments: bus schedules, parent work hours, after-school activities getting disrupted. Now you can address those objections in your essay. That's what strong writers do, and you just learned how by pushing back on AI." },
+            { title: "Example: Checking a historical claim", body: "AI tells you 'Napoleon was short.' You apply Question #1: 'How do you know that?' AI might then explain that this is actually a common myth. Napoleon was about 5'7\", which was average or even above-average for his time. The 'short' reputation came from British propaganda and confusion about French vs. English measurement units. One question just saved you from repeating a famous lie." },
+            { title: "Example: Math homework help", body: "AI solves a word problem and gives you the answer: 42. You apply Question #4: 'Explain it simpler, like I'm teaching it to someone else.' If AI can walk you through each step in plain language, great. You learned the method. If AI's explanation is confusing or circular, that's a red flag that AI might have used the wrong approach. Either way, you learn more than just copying the number." }
+          ]}}
+        ]
+      },
+      {
+        id: "lesson-5",
+        title: "Level Up: Thinking WITH AI",
+        blocks: [
+          { type: "text", content: { heading: "One Last Question Before We Wrap Up", body: "Here's something to think about: If AI can write essays, summarize books, solve math problems, and answer almost any question, what's the point of learning to do those things yourself?" }},
+          { type: "callout", content: { icon: "🤔", style: "insight", heading: "Seriously, Think About It", body: "Don't rush past that question. It's one of the most important questions of your generation. If AI can do the work, why should you learn how? We want you to have your own answer before you read ours." }},
+          { type: "text", content: { heading: "Here's What We Think", body: "AI can produce answers. But it can't understand them. It can write an essay about why democracy matters, but it doesn't care about freedom. It can solve a math problem, but it doesn't feel the satisfaction of figuring it out. It can list the themes of a novel, but it's never been moved by a story. The reason you learn isn't to produce answers. It's to understand the world. And understanding is something only you can do. AI is the most powerful thinking tool ever created. But a tool is only as good as the person using it. A calculator doesn't make you a mathematician. A guitar doesn't make you a musician. And AI doesn't make you a thinker. YOU make you a thinker. AI just helps you think further." }},
+          { type: "numbered-list", content: { heading: "The Thinking WITH AI Playbook", items: [
+            { title: "Think First, Then Prompt", body: "Always start with your own ideas, however rough. Write down what you already know or think. Then bring AI in to challenge, expand, or refine your thinking. Your brain goes first. AI goes second." },
+            { title: "Be Specific, Be Honest", body: "Tell AI exactly what you need and where you're stuck. 'I don't understand why cells divide' is way better than 'Tell me about cells.' The more honest you are about what you don't know, the more AI can help." },
+            { title: "Push Back. Always.", body: "Use your Truth Detective toolkit. Ask follow-up questions. Challenge confident answers. Say 'I'm not sure that's right' even if you're not positive. AI responds well to pushback. It often gives better, more nuanced answers the second time." },
+            { title: "Verify What Matters", body: "Any fact, quote, date, or statistic that you're going to use? Check it. Use a different source. Ask a person you trust. The more important the claim, the more important the check." },
+            { title: "Make It Yours", body: "Never turn in AI's words as your own. Use AI to learn, brainstorm, and improve, then write in your own voice. If you can't explain it without AI's help, you don't understand it yet. And that's okay. Just keep going." }
+          ]}},
+          { type: "challenge", content: { icon: "🚀", heading: "Put It to Use: Your First Real Challenge", intro: "You've learned the concepts. Now it's time to practice. This challenge walks you through using AI the Thinking Brain way. Work through each step below.", steps: [
+            { label: "Pick Your Topic", body: "Think of a homework question, a topic you're curious about, or something you need to research for school. Write it down here.", textarea: true, placeholder: "Example: I need to write about how the moon affects ocean tides..." },
+            { label: "Write Your Own Thinking First", body: "Before you use any AI, write down what you ALREADY know or think about this topic. Even if it's rough or incomplete, that's fine. This is your starting point.", textarea: true, placeholder: "What I already know or think about this topic..." },
+            { label: "Write a Thinking Brain Prompt", body: "Now write the prompt you would give to AI. Remember: include your own thinking, be specific about what you need help with, and give context. Make it longer than one sentence.", textarea: true, placeholder: "My AI prompt would be..." },
+            { label: "Plan Your Detective Questions", body: "Which two Truth Detective questions would you ask about the AI's response? Write them here and explain why you'd choose those two.", textarea: true, placeholder: "I would ask: 1) ... because ... 2) ... because ..." },
+            { label: "Reflect", body: "Look at what you just did. You started with your own thinking, wrote a specific prompt, and planned how to verify the output. That's Thinking WITH AI. How is this different from just typing 'tell me about [topic]' and copying the answer?", textarea: true, placeholder: "The difference is..." }
+          ]}}
+        ]
+      },
+      {
+        id: "lesson-6",
+        title: "Truth Detective Final Exam",
+        blocks: [
+          { type: "text", content: { heading: "Time to Test Your Detective Skills", body: "You've learned what AI slop is, how to spot it, the difference between Copy-Paste Brain and Thinking Brain, and your five Truth Detective questions. This final exam uses different kinds of challenges to test how well you really know this stuff. No pressure. This is about learning, not grades." }},
+          { type: "mixed-exam", content: {
+            badge: { icon: "🔍", title: "Truth Detective: Certified" },
+            questions: [
+              { type: "matching", question: "Match each concept to its correct definition.", pairs: [
+                { term: "Hallucination", definition: "AI confidently stating made-up information as fact" },
+                { term: "AI Slop", definition: "Content that looks polished but is lazy, inaccurate, or meaningless" },
+                { term: "Copy-Paste Brain", definition: "Letting AI do all the thinking without any of your own input" },
+                { term: "Thinking Brain", definition: "Using AI to sharpen and expand your own ideas" }
+              ], feedback: { correct: "Perfect matches. You know these core concepts cold.", incorrect: "Some of those got crossed. Remember: hallucinations are made-up facts, slop is low-quality output, Copy-Paste Brain means zero thinking from you, and Thinking Brain means AI helps YOUR ideas grow." }},
+              { type: "fill-blank", question: "Complete this Truth Detective question:", sentence: "\"What would someone who _____ say?\"", choices: ["disagrees", "agrees", "researches", "ignores"], correct: 0, feedback: { correct: "That's the most powerful question on the list. It forces AI to show you the opposite perspective, which is where real understanding starts.", incorrect: "The answer is 'disagrees.' This question forces AI to give you the opposing viewpoint, which is essential for real critical thinking." }},
+              { type: "single", question: "AI gives you a confident, detailed answer with specific statistics. What should your FIRST move be?", options: ["Trust it because specific details mean it did good research", "Ask where the information comes from and whether AI could be wrong", "Ignore it and look everything up yourself", "Copy it into your project since it sounds legit"], correct: 1, feedback: { correct: "That's the Truth Detective way. Specific details and confidence can be signs of a hallucination, not proof of accuracy. Always ask AI to show its sources.", incorrect: "The best first move is to question it. Specific details actually make hallucinations MORE dangerous because they sound more believable. Ask 'How do you know that?' and 'Could you be wrong?'" }},
+              { type: "multi", question: "Which of the following are examples of Thinking WITH AI?", hint: "Select all that apply", options: ["\"I think the theme is loneliness, but I'm not sure. Help me explore that.\"", "\"Write my book report on Hatchet.\"", "\"Here's my draft. What am I missing? Push back on my argument.\"", "\"Do my science homework.\"", "\"I found this claim online. Can you help me check if it's accurate?\""], correct: [0, 2, 4], feedback: { correct: "You can tell the difference. Every Thinking Brain example starts with the student's own ideas, asks AI to challenge or expand their thinking, or uses AI to verify rather than replace their work.", incorrect: "The Thinking Brain examples are the ones where the student brings their own ideas first, asks AI to challenge them, or uses AI to verify information. 'Write my report' and 'Do my homework' are classic Copy-Paste Brain." }},
+              { type: "single", question: "What is the MOST important idea from this entire course?", options: ["AI is dangerous and should be avoided", "AI is always right if you use the expensive version", "You should Think WITH AI by bringing your own ideas first, questioning what AI tells you, and making the final result yours", "The best way to use AI is to let it do everything so you can save time"], correct: 2, feedback: { correct: "That's the whole point. Think WITH AI. Your brain goes first, AI goes second, and you stay in the driver's seat. You now have the tools to do exactly that.", incorrect: "The big idea is: Think WITH AI. Bring your own ideas first, question what AI tells you, verify what matters, and make the final result yours. AI is a powerful tool, but YOU are the thinker." }}
+            ]
+          }}
+        ]
+      }
+    ]
+  };
+
+  // ============================================================
+  // STATE
+  // ============================================================
+  const state = {
+    sidebarOpen: window.innerWidth > 900,
+    activeLesson: 0,
+    visibleBlocks: new Set(),
+    completedLessons: new Set(),
+    unlockedUpTo: 0,
+    quizAnswers: {},
+    selectAllChoices: {},
+    selectAllSubmitted: {},
+    challengeDone: {},
+    midpoint: {},
+    mixedExam: {},
+    accordionOpen: {},
+    activeTabs: {},
+    flippedCards: new Set()
+  };
+
+  // ============================================================
+  // RENDER ENGINE
+  // ============================================================
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function renderBlock(block, lessonIdx, blockIdx) {
+    const key = `${lessonIdx}-${blockIdx}`;
+    const c = block.content;
+
+    switch (block.type) {
+      case 'text':
+        return `<div class="block-text">
+          ${c.heading ? `<h3>${escapeHtml(c.heading)}</h3>` : ''}
+          <p>${escapeHtml(c.body)}</p>
+        </div>`;
+
+      case 'callout':
+        return `<div class="block-callout style-${c.style || 'insight'}">
+          <div class="callout-header">
+            <span class="callout-icon">${c.icon}</span>
+            <span class="callout-heading">${escapeHtml(c.heading)}</span>
+          </div>
+          <p class="callout-body">${escapeHtml(c.body)}</p>
+        </div>`;
+
+      case 'accordion':
+        return `<div class="block-accordion">
+          ${c.heading ? `<h3>${escapeHtml(c.heading)}</h3>` : ''}
+          ${c.items.map((item, i) => {
+            const aKey = `${key}-${i}`;
+            const isOpen = state.accordionOpen[aKey];
+            return `<div class="accordion-item ${isOpen ? 'open' : ''}">
+              <button class="accordion-trigger" data-accordion="${aKey}">
+                <span>${escapeHtml(item.title)}</span>
+                <span class="accordion-chevron">▼</span>
+              </button>
+              <div class="accordion-panel"><p>${escapeHtml(item.body)}</p></div>
+            </div>`;
+          }).join('')}
+        </div>`;
+
+      case 'tabs': {
+        return `<div class="block-tabs">
+          ${c.heading ? `<h3>${escapeHtml(c.heading)}</h3>` : ''}
+          ${c.tabs.map((t, i) => {
+            const tKey = `${key}-tab-${i}`;
+            const isOpen = state.activeTabs[tKey];
+            return `<div class="tab-acc-item ${isOpen ? 'open' : ''}">
+              <button class="tab-acc-trigger" data-tabacc="${tKey}">
+                ${t.icon ? `<span class="tab-acc-icon">${t.icon}</span>` : ''}
+                <span class="tab-acc-label">${escapeHtml(t.label)}</span>
+                <span class="tab-acc-chevron">▼</span>
+              </button>
+              <div class="tab-acc-panel">
+                <p>${escapeHtml(t.body)}</p>
+                ${t.highlight ? `<div class="tab-highlight">${escapeHtml(t.highlight)}</div>` : ''}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+      }
+
+      case 'numbered-list':
+        return `<div class="block-numbered">
+          ${c.heading ? `<h3>${escapeHtml(c.heading)}</h3>` : ''}
+          ${c.items.map((item, i) => `<div class="numbered-item">
+            <div class="numbered-circle">${i + 1}</div>
+            <div class="numbered-content">
+              <h4>${escapeHtml(item.title)}</h4>
+              <p>${escapeHtml(item.body)}</p>
+            </div>
+          </div>`).join('')}
+        </div>`;
+
+      case 'cards':
+        return `<div class="block-cards">
+          ${c.cards.map((card) => `<div class="content-card">
+            <div class="card-icon">${card.icon}</div>
+            <div class="card-title">${escapeHtml(card.title)}</div>
+            <div class="card-body">${escapeHtml(card.body)}</div>
+            ${card.metric ? `<div class="card-metric">${escapeHtml(card.metric)}</div>` : ''}
+          </div>`).join('')}
+        </div>`;
+
+      case 'flip-cards':
+        return `<div class="block-flip-cards">
+          ${c.heading ? `<h3>${escapeHtml(c.heading)}</h3>` : ''}
+          ${c.subheading ? `<p class="flip-subheading">${escapeHtml(c.subheading)}</p>` : ''}
+          <div class="flip-cards-grid">
+            ${c.cards.map((card, i) => {
+              const fKey = `${key}-${i}`;
+              const flipped = state.flippedCards.has(fKey);
+              return `<div class="flip-card-wrapper ${flipped ? 'flipped' : ''}" data-flip="${fKey}">
+                <div class="flip-card-inner">
+                  <div class="flip-card-face flip-card-front">
+                    <span class="flip-label"><span class="flip-label-icon">${card.front.icon}</span>${escapeHtml(card.front.label)}</span>
+                    <div class="flip-card-text">${escapeHtml(card.front.text)}</div>
+                    <div class="flip-hint"><span class="flip-hint-icon">↻</span> Click to flip</div>
+                  </div>
+                  <div class="flip-card-face flip-card-back${card.back.icon === '✗' ? ' flip-false' : ''}">
+                    <span class="flip-label"><span class="flip-label-icon">${card.back.icon}</span>${escapeHtml(card.back.label)}</span>
+                    <div class="flip-card-text">${escapeHtml(card.back.text)}</div>
+                    <div class="flip-hint"><span class="flip-hint-icon">↻</span> Click to flip back</div>
+                  </div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+
+      case 'knowledge-check': {
+        const totalQ = c.questions.length;
+        const answeredCount = Object.keys(state.quizAnswers).filter(k => k.startsWith(key + '-')).length;
+        const allAnswered = answeredCount === totalQ;
+        let score = 0;
+        if (allAnswered) {
+          c.questions.forEach((q, qi) => {
+            const ans = state.quizAnswers[`${key}-${qi}`];
+            if (ans === q.correct) score++;
+          });
+        }
+
+        let html = `<div class="block-quiz">`;
+        c.questions.forEach((q, qi) => {
+          const qKey = `${key}-${qi}`;
+          const answered = state.quizAnswers[qKey] !== undefined;
+          const userAnswer = state.quizAnswers[qKey];
+          const isCorrect = userAnswer === q.correct;
+
+          html += `<div class="quiz-question-card">
+            <div class="quiz-q-number">Question ${qi + 1} of ${totalQ}</div>
+            <div class="quiz-q-text">${escapeHtml(q.question)}</div>
+            <div class="quiz-options">`;
+
+          q.options.forEach((opt, oi) => {
+            let cls = 'quiz-option';
+            let radioContent = '';
+            if (answered) {
+              cls += ' answered';
+              if (userAnswer === oi) cls += ' selected';
+              if (userAnswer === oi && isCorrect) { cls += ' correct'; radioContent = '✔'; }
+              if (userAnswer === oi && !isCorrect) { cls += ' incorrect'; radioContent = '✘'; }
+              if (oi === q.correct && !isCorrect) { cls += ' show-correct'; radioContent = '✔'; }
+            }
+            html += `<button class="${cls}" data-quiz="${qKey}" data-opt="${oi}">
+              <span class="quiz-radio">${radioContent}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>`;
+          });
+
+          html += `</div>`;
+          if (answered) {
+            html += `<div class="quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}">${escapeHtml(isCorrect ? q.feedback.correct : q.feedback.incorrect)}</div>`;
+          }
+          html += `</div>`;
+        });
+
+        if (allAnswered && c.showScore !== false) {
+          let msg = '';
+          if (score === totalQ) msg = "Perfect score! You're officially an AI Truth Detective.";
+          else if (score >= totalQ * 0.8) msg = "Strong work, Detective. Review the ones you missed and you'll have it locked down.";
+          else if (score >= totalQ * 0.6) msg = "Good start! Go back through Lessons 2-4 to sharpen your skills.";
+          else msg = "No worries. Every detective starts somewhere. Revisit the lessons and try again.";
+
+          html += `<div class="quiz-score-summary">
+            <div class="score-label">Your Score</div>
+            <div class="score-value">${score}/${totalQ}</div>
+            <div class="score-message">${escapeHtml(msg)}</div>
+            ${score === totalQ ? '<div class="score-badge">🔍 Truth Detective: Certified</div>' : ''}
+          </div>`;
+        }
+        html += `</div>`;
+        return html;
+      }
+
+      case 'select-all-check': {
+        const totalQ = c.questions.length;
+        const submittedCount = Object.keys(state.selectAllSubmitted).filter(k => k.startsWith(key + '-')).length;
+        const allSubmitted = submittedCount === totalQ;
+
+        let html = `<div class="block-quiz">`;
+        c.questions.forEach((q, qi) => {
+          const qKey = `${key}-${qi}`;
+          const submitted = state.selectAllSubmitted[qKey];
+          const choices = state.selectAllChoices[qKey] || new Set();
+          const correctSet = new Set(q.correct);
+          let isCorrect = false;
+          let isPartial = false;
+          if (submitted) {
+            isCorrect = choices.size === correctSet.size && [...choices].every(c => correctSet.has(c));
+            isPartial = !isCorrect && [...choices].some(c => correctSet.has(c));
+          }
+
+          html += `<div class="quiz-question-card">
+            <div class="quiz-q-number">Question ${qi + 1} of ${totalQ}</div>
+            <div class="quiz-q-text">${escapeHtml(q.question)}</div>
+            <div class="quiz-q-hint">Select all that apply</div>
+            <div class="quiz-options">`;
+
+          q.options.forEach((opt, oi) => {
+            let cls = 'quiz-option';
+            let checkContent = '';
+            const isChosen = choices.has(oi);
+            const isCor = correctSet.has(oi);
+            if (submitted) {
+              cls += ' answered';
+              if (isChosen) cls += ' selected';
+              if (isChosen && isCor) { cls += ' correct'; checkContent = '✔'; }
+              if (isChosen && !isCor) { cls += ' incorrect'; checkContent = '✘'; }
+              if (!isChosen && isCor) { cls += ' show-correct'; checkContent = '✔'; }
+            } else {
+              if (isChosen) cls += ' checked';
+              checkContent = isChosen ? '✔' : '';
+            }
+            html += `<button class="${cls}" data-selall="${qKey}" data-opt="${oi}">
+              <span class="quiz-checkbox">${checkContent}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>`;
+          });
+
+          html += `</div>`;
+          if (!submitted) {
+            html += `<button class="quiz-submit-btn" data-selall-submit="${qKey}" ${choices.size === 0 ? 'disabled' : ''}>Check My Answers</button>`;
+          }
+          if (submitted) {
+            const fbClass = isCorrect ? 'correct' : (isPartial ? 'partial' : 'incorrect');
+            const fbKey = isCorrect ? 'correct' : 'incorrect';
+            html += `<div class="quiz-feedback ${fbClass}">${escapeHtml(q.feedback[fbKey])}</div>`;
+          }
+          html += `</div>`;
+        });
+        html += `</div>`;
+        return html;
+      }
+
+      case 'challenge': {
+        const done = state.challengeDone[key];
+        return `<div class="block-challenge">
+          <div class="challenge-header">
+            <span class="challenge-icon">${c.icon || '🚀'}</span>
+            <span class="challenge-title">${escapeHtml(c.heading)}</span>
+          </div>
+          <p class="challenge-intro">${escapeHtml(c.intro)}</p>
+          ${c.steps.map((step, si) => `<div class="challenge-step ${!done ? (si === 0 ? 'active-step' : '') : 'done-step'}">
+            <div class="challenge-step-header">
+              <span class="challenge-step-num">${done ? '✔' : si + 1}</span>
+              <span class="challenge-step-label">${escapeHtml(step.label)}</span>
+            </div>
+            <p class="challenge-step-body">${escapeHtml(step.body)}</p>
+            ${step.textarea ? `<textarea class="challenge-textarea" placeholder="${escapeHtml(step.placeholder || 'Write your answer here...')}" ${done ? 'disabled' : ''}></textarea>` : ''}
+          </div>`).join('')}
+          ${!done ? `<button class="challenge-complete-btn" data-challenge-done="${key}">✔ I Completed This Challenge</button>` : ''}
+          ${done ? `<div class="challenge-done-msg">🎉 Challenge complete! You just practiced Thinking WITH AI.</div>` : ''}
+        </div>`;
+      }
+
+      case 'midpoint-check': {
+        // Initialize state for this midpoint
+        if (!state.midpoint[key]) {
+          state.midpoint[key] = {
+            primaryAnswers: {},
+            multiChoices: {},
+            multiSubmitted: {},
+            evaluated: false,
+            wrongIndices: [],
+            retryAnswers: {},
+            retryMultiChoices: {},
+            retryMultiSubmitted: {},
+            retryEvaluated: false,
+            badgeEarned: false
+          };
+        }
+        const mp = state.midpoint[key];
+
+        function renderMpQuestion(q, qi, prefix, answers, multiChoices, multiSubmitted, isAnswered) {
+          const qKey = `${key}-${prefix}-${qi}`;
+          const isSingle = q.type === 'single';
+          const submitted = isSingle ? (answers[qi] !== undefined) : !!multiSubmitted[qi];
+          let isCorrect = false;
+
+          if (submitted) {
+            if (isSingle) {
+              isCorrect = answers[qi] === q.correct;
+            } else {
+              const chosen = multiChoices[qi] || new Set();
+              const correctSet = new Set(q.correct);
+              isCorrect = chosen.size === correctSet.size && [...chosen].every(c => correctSet.has(c));
+            }
+          }
+
+          let html = `<div class="quiz-question-card">
+            <div class="quiz-q-text">${escapeHtml(q.question)}</div>
+            ${q.hint ? `<div class="quiz-q-hint">${escapeHtml(q.hint)}</div>` : ''}
+            <div class="quiz-options">`;
+
+          const choices = multiChoices[qi] || new Set();
+
+          q.options.forEach((opt, oi) => {
+            let cls = 'quiz-option';
+            let indicator = '';
+            const isChosen = isSingle ? (answers[qi] === oi) : choices.has(oi);
+            const isCor = isSingle ? (oi === q.correct) : (new Set(q.correct)).has(oi);
+
+            if (submitted) {
+              cls += ' answered';
+              if (isChosen) cls += ' selected';
+              if (isChosen && isCor) { cls += ' correct'; indicator = '✔'; }
+              if (isChosen && !isCor) { cls += ' incorrect'; indicator = '✘'; }
+              if (!isChosen && isCor) { cls += ' show-correct'; indicator = '✔'; }
+            } else if (!isSingle && isChosen) {
+              cls += ' checked';
+              indicator = '✔';
+            }
+
+            const indicatorEl = isSingle
+              ? `<span class="quiz-radio">${indicator}</span>`
+              : `<span class="quiz-checkbox">${indicator}</span>`;
+
+            html += `<button class="${cls}" data-mp="${key}" data-mp-prefix="${prefix}" data-mp-qi="${qi}" data-mp-oi="${oi}" data-mp-type="${q.type}">
+              ${indicatorEl}
+              <span>${escapeHtml(opt)}</span>
+            </button>`;
+          });
+
+          html += `</div>`;
+
+          if (!isSingle && !submitted) {
+            html += `<button class="quiz-submit-btn" data-mp-submit="${key}" data-mp-prefix="${prefix}" data-mp-qi="${qi}" ${choices.size === 0 ? 'disabled' : ''}>Check My Answer</button>`;
+          }
+
+          if (submitted) {
+            const fbClass = isCorrect ? 'correct' : 'incorrect';
+            html += `<div class="quiz-feedback ${fbClass}">${escapeHtml(q.feedback[isCorrect ? 'correct' : 'incorrect'])}</div>`;
+          }
+
+          html += `</div>`;
+          return { html, submitted, isCorrect };
+        }
+
+        let html = `<div class="block-quiz">`;
+
+        // Render primary questions
+        let allPrimaryDone = true;
+        c.primary.forEach((q, qi) => {
+          const result = renderMpQuestion(q, qi, 'p', mp.primaryAnswers, mp.multiChoices, mp.multiSubmitted, false);
+          html += result.html;
+          if (!result.submitted) allPrimaryDone = false;
+        });
+
+        // Evaluate primary if all done
+        if (allPrimaryDone && !mp.evaluated) {
+          mp.evaluated = true;
+          mp.wrongIndices = [];
+          c.primary.forEach((q, qi) => {
+            if (q.type === 'single') {
+              if (mp.primaryAnswers[qi] !== q.correct) mp.wrongIndices.push(qi);
+            } else {
+              const chosen = mp.multiChoices[qi] || new Set();
+              const correctSet = new Set(q.correct);
+              const allRight = chosen.size === correctSet.size && [...chosen].every(c => correctSet.has(c));
+              if (!allRight) mp.wrongIndices.push(qi);
+            }
+          });
+          if (mp.wrongIndices.length === 0) mp.badgeEarned = true;
+        }
+
+        // Show retry questions if needed
+        if (mp.evaluated && mp.wrongIndices.length > 0 && !mp.badgeEarned) {
+          if (!mp.retryEvaluated) {
+            html += `<div class="quiz-feedback partial" style="margin-bottom:20px;margin-top:4px">Almost there! You got ${c.primary.length - mp.wrongIndices.length} of ${c.primary.length} right. Try ${mp.wrongIndices.length === 1 ? 'this one' : 'these'} to earn your badge:</div>`;
+          }
+
+          let allRetryDone = true;
+          mp.wrongIndices.forEach((wi, ri) => {
+            const retryQ = c.retries[wi];
+            if (!retryQ) return;
+            const result = renderMpQuestion(retryQ, ri, 'r', mp.retryAnswers, mp.retryMultiChoices, mp.retryMultiSubmitted, false);
+            html += result.html;
+            if (!result.submitted) allRetryDone = false;
+          });
+
+          if (allRetryDone && !mp.retryEvaluated) {
+            mp.retryEvaluated = true;
+            let allRetryCorrect = true;
+            mp.wrongIndices.forEach((wi, ri) => {
+              const retryQ = c.retries[wi];
+              if (!retryQ) return;
+              if (retryQ.type === 'single') {
+                if (mp.retryAnswers[ri] !== retryQ.correct) allRetryCorrect = false;
+              } else {
+                const chosen = mp.retryMultiChoices[ri] || new Set();
+                const correctSet = new Set(retryQ.correct);
+                if (!(chosen.size === correctSet.size && [...chosen].every(c => correctSet.has(c)))) allRetryCorrect = false;
+              }
+            });
+            if (allRetryCorrect) mp.badgeEarned = true;
+          }
+        }
+
+        // Badge
+        if (mp.badgeEarned) {
+          html += `<div class="midpoint-badge">
+            <div class="midpoint-badge-icon">${c.badge.icon}</div>
+            <div class="midpoint-badge-title">${escapeHtml(c.badge.title)}</div>
+            <div class="midpoint-badge-msg">${escapeHtml(c.badge.message)}</div>
+          </div>`;
+        }
+
+        html += `</div>`;
+        return html;
+      }
+
+      case 'mixed-exam': {
+        if (!state.mixedExam[key]) {
+          state.mixedExam[key] = { answers: {}, submitted: {} };
+          c.questions.forEach((q, qi) => {
+            state.mixedExam[key].submitted[qi] = false;
+            if (q.type === 'matching') {
+              // slots[termIndex] = definitionIndex or null
+              const slots = new Array(q.pairs.length).fill(null);
+              // Shuffle definition order
+              const defOrder = q.pairs.map((_, i) => i);
+              for (let i = defOrder.length - 1; i > 0; i--) {
+                const j = (key.charCodeAt(0) * 7 + i * 13 + qi * 3) % (i + 1);
+                [defOrder[i], defOrder[j]] = [defOrder[j], defOrder[i]];
+              }
+              state.mixedExam[key].answers[qi] = { slots, defOrder, selectedBank: null };
+            }
+            else if (q.type === 'fill-blank') state.mixedExam[key].answers[qi] = { choice: null };
+            else if (q.type === 'single') state.mixedExam[key].answers[qi] = { choice: null };
+            else if (q.type === 'multi') state.mixedExam[key].answers[qi] = { choices: new Set() };
+            else if (q.type === 'sequence') {
+              // slots[posIndex] = itemIndex or null
+              state.mixedExam[key].answers[qi] = { slots: new Array(q.items.length).fill(null) };
+            }
+          });
+        }
+        const mx = state.mixedExam[key];
+        const totalQ = c.questions.length;
+        let html = `<div class="block-quiz">`;
+
+        c.questions.forEach((q, qi) => {
+          const sub = mx.submitted[qi];
+          const a = mx.answers[qi];
+          const qNum = `<div class="quiz-q-number">Question ${qi + 1} of ${totalQ}</div>`;
+          const qText = `<div class="quiz-q-text">${escapeHtml(q.question)}</div>`;
+
+          if (q.type === 'matching') {
+            const allFilled = a.slots.every(s => s !== null);
+            const usedDefs = new Set(a.slots.filter(s => s !== null));
+            let isCorrect = false;
+            if (sub) {
+              isCorrect = a.slots.every((s, i) => s === i);
+            }
+
+            html += `<div class="quiz-question-card">${qNum}${qText}
+              <div class="match-rows">`;
+
+            q.pairs.forEach((p, pi) => {
+              const filledDef = a.slots[pi];
+              let dzCls = 'match-dropzone';
+              let dzContent = 'Drop here';
+              if (filledDef !== null) {
+                dzCls += ' filled';
+                dzContent = escapeHtml(q.pairs[filledDef].definition);
+                if (sub) {
+                  dzCls = 'match-dropzone filled ' + (filledDef === pi ? 'correct-match' : 'wrong-match');
+                }
+              }
+              if (sub && filledDef !== pi) {
+                dzContent = escapeHtml(q.pairs[pi].definition);
+                dzCls = 'match-dropzone filled correct-match';
+              }
+              const removeBtn = (filledDef !== null && !sub) ? `<span class="match-remove" data-mx-match-remove="${key}" data-mx-qi="${qi}" data-mx-slot="${pi}">✕</span>` : '';
+              html += `<div class="match-row">
+                <div class="match-term">${escapeHtml(p.term)}</div>
+                <div class="${dzCls}" data-mx-dropzone="${key}" data-mx-qi="${qi}" data-mx-slot="${pi}" data-mx-dtype="match">${sub && filledDef !== pi ? escapeHtml(q.pairs[pi].definition) : dzContent}${!sub ? removeBtn : ''}</div>
+              </div>`;
+            });
+
+            html += `</div>`;
+
+            if (!sub) {
+              html += `<div class="match-bank"><div class="match-bank-label">Definitions (click or drag to match)</div>`;
+              a.defOrder.forEach(di => {
+                let cls = 'match-bank-item';
+                if (usedDefs.has(di)) cls += ' used';
+                if (a.selectedBank === di) cls += ' selected-bank';
+                html += `<div class="${cls}" draggable="true" data-mx-bank-item="${key}" data-mx-qi="${qi}" data-mx-di="${di}">${escapeHtml(q.pairs[di].definition)}</div>`;
+              });
+              html += `</div>`;
+              if (allFilled) html += `<button class="quiz-submit-btn" data-mx-submit="${key}" data-mx-qi="${qi}" style="margin-top:16px">Check My Matches</button>`;
+            }
+            if (sub) html += `<div class="quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}">${escapeHtml(q.feedback[isCorrect ? 'correct' : 'incorrect'])}</div>`;
+            html += `</div>`;
+          }
+
+          else if (q.type === 'fill-blank') {
+            let isCorrect = false;
+            if (sub) isCorrect = a.choice === q.correct;
+            const slotCls = sub ? (isCorrect ? 'fill-blank-slot filled correct-slot' : 'fill-blank-slot filled wrong-slot') : (a.choice !== null ? 'fill-blank-slot filled' : 'fill-blank-slot empty');
+            const slotText = a.choice !== null ? escapeHtml(q.choices[a.choice]) : '_____';
+            const sentenceHtml = escapeHtml(q.sentence).replace('_____', `<span class="${slotCls}">${slotText}</span>`);
+
+            html += `<div class="quiz-question-card">${qNum}${qText}
+              <div class="fill-blank-sentence">${sentenceHtml}</div>
+              <div class="fill-bank">`;
+            q.choices.forEach((word, wi) => {
+              let cls = 'fill-bank-item';
+              if (sub) {
+                cls += ' answered';
+                if (wi === a.choice && isCorrect) cls += ' correct-word';
+                else if (wi === a.choice && !isCorrect) cls += ' wrong-word';
+                if (wi === q.correct && !isCorrect) cls += ' correct-word';
+              } else {
+                if (wi === a.choice) cls += ' chosen';
+              }
+              html += `<div class="${cls}" data-mx-fill-word="${key}" data-mx-qi="${qi}" data-mx-wi="${wi}">${escapeHtml(word)}</div>`;
+            });
+            html += `</div>`;
+            if (!sub && a.choice !== null) html += `<button class="quiz-submit-btn" data-mx-submit="${key}" data-mx-qi="${qi}">Check My Answer</button>`;
+            if (sub) html += `<div class="quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}">${escapeHtml(q.feedback[isCorrect ? 'correct' : 'incorrect'])}</div>`;
+            html += `</div>`;
+          }
+
+          else if (q.type === 'single') {
+            const answered = a.choice !== null;
+            const isCorrect = a.choice === q.correct;
+            html += `<div class="quiz-question-card">${qNum}${qText}<div class="quiz-options">`;
+            q.options.forEach((opt, oi) => {
+              let cls = 'quiz-option';
+              let radio = '';
+              if (answered) {
+                cls += ' answered';
+                if (a.choice === oi) cls += ' selected';
+                if (a.choice === oi && isCorrect) { cls += ' correct'; radio = '✔'; }
+                if (a.choice === oi && !isCorrect) { cls += ' incorrect'; radio = '✘'; }
+                if (oi === q.correct && !isCorrect) { cls += ' show-correct'; radio = '✔'; }
+              }
+              html += `<button class="${cls}" data-mx-single="${key}" data-mx-qi="${qi}" data-mx-oi="${oi}"><span class="quiz-radio">${radio}</span><span>${escapeHtml(opt)}</span></button>`;
+            });
+            html += `</div>`;
+            if (answered) html += `<div class="quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}">${escapeHtml(q.feedback[isCorrect ? 'correct' : 'incorrect'])}</div>`;
+            html += `</div>`;
+            if (answered && !sub) mx.submitted[qi] = true;
+          }
+
+          else if (q.type === 'multi') {
+            const choices = a.choices;
+            let isCorrect = false;
+            if (sub) {
+              const correctSet = new Set(q.correct);
+              isCorrect = choices.size === correctSet.size && [...choices].every(c => correctSet.has(c));
+            }
+            html += `<div class="quiz-question-card">${qNum}${qText}${q.hint ? `<div class="quiz-q-hint">${escapeHtml(q.hint)}</div>` : ''}<div class="quiz-options">`;
+            q.options.forEach((opt, oi) => {
+              let cls = 'quiz-option';
+              let check = '';
+              const chosen = choices.has(oi);
+              const isCor = (new Set(q.correct)).has(oi);
+              if (sub) {
+                cls += ' answered';
+                if (chosen) cls += ' selected';
+                if (chosen && isCor) { cls += ' correct'; check = '✔'; }
+                if (chosen && !isCor) { cls += ' incorrect'; check = '✘'; }
+                if (!chosen && isCor) { cls += ' show-correct'; check = '✔'; }
+              } else {
+                if (chosen) { cls += ' checked'; check = '✔'; }
+              }
+              html += `<button class="${cls}" data-mx-multi="${key}" data-mx-qi="${qi}" data-mx-oi="${oi}"><span class="quiz-checkbox">${check}</span><span>${escapeHtml(opt)}</span></button>`;
+            });
+            html += `</div>`;
+            if (!sub) html += `<button class="quiz-submit-btn" data-mx-submit="${key}" data-mx-qi="${qi}" ${choices.size === 0 ? 'disabled' : ''}>Check My Answers</button>`;
+            if (sub) html += `<div class="quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}">${escapeHtml(q.feedback[isCorrect ? 'correct' : 'incorrect'])}</div>`;
+            html += `</div>`;
+          }
+
+          else if (q.type === 'sequence') {
+            const slots = a.slots;
+            const filledCount = slots.filter(s => s !== null).length;
+            const usedItems = new Set(slots.filter(s => s !== null));
+            const allFilled = filledCount === q.items.length;
+            let isCorrect = false;
+            if (sub) isCorrect = slots.every((s, i) => s === q.correctOrder[i]);
+
+            html += `<div class="quiz-question-card">${qNum}${qText}
+              <div class="quiz-q-hint">Drag steps into the numbered slots, or click to place in order</div>
+              <div class="seq-layout">
+                <div class="seq-slots">`;
+
+            for (let si = 0; si < q.items.length; si++) {
+              const itemIdx = slots[si];
+              let dzCls = 'seq-slot-drop';
+              let dzContent = 'Drop step here';
+              if (itemIdx !== null) {
+                dzCls += ' filled';
+                dzContent = escapeHtml(q.items[itemIdx]);
+                if (sub) {
+                  dzCls = 'seq-slot-drop filled ' + (itemIdx === q.correctOrder[si] ? 'seq-correct' : 'seq-wrong');
+                  dzContent = escapeHtml(q.items[q.correctOrder[si]]);
+                }
+              }
+              const removeBtn = (itemIdx !== null && !sub) ? `<span class="seq-remove" data-mx-seq-remove="${key}" data-mx-qi="${qi}" data-mx-slot="${si}">✕</span>` : '';
+              html += `<div class="seq-slot">
+                <div class="seq-slot-num">${si + 1}</div>
+                <div class="${dzCls}" data-mx-dropzone="${key}" data-mx-qi="${qi}" data-mx-slot="${si}" data-mx-dtype="seq">${sub ? dzContent : (itemIdx !== null ? dzContent + removeBtn : dzContent)}</div>
+              </div>`;
+            }
+
+            html += `</div><div class="seq-bank"><div class="seq-bank-label">Steps (click or drag)</div>`;
+            q.items.forEach((item, ii) => {
+              let cls = 'seq-bank-item';
+              if (usedItems.has(ii)) cls += ' used';
+              if (sub) cls += ' answered';
+              html += `<div class="${cls}" draggable="true" data-mx-seq-bank="${key}" data-mx-qi="${qi}" data-mx-ii="${ii}">${escapeHtml(item)}</div>`;
+            });
+            html += `</div></div>`;
+
+            if (!sub && allFilled) html += `<button class="quiz-submit-btn" data-mx-submit="${key}" data-mx-qi="${qi}" style="margin-top:16px">Check My Order</button>`;
+            if (sub) html += `<div class="quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}">${escapeHtml(q.feedback[isCorrect ? 'correct' : 'incorrect'])}</div>`;
+            html += `</div>`;
+          }
+        });
+
+        // Score summary when all submitted
+        const allSub = c.questions.every((_, qi) => mx.submitted[qi]);
+        if (allSub) {
+          // Mark final lesson complete to trigger completion screen
+          state.completedLessons.add(COURSE.lessons.length - 1);
+
+          let score = 0;
+          c.questions.forEach((q, qi) => {
+            const a = mx.answers[qi];
+            if (q.type === 'matching') {
+              if (a.slots.every((s, i) => s === i)) score++;
+            } else if (q.type === 'fill-blank') {
+              if (a.choice === q.correct) score++;
+            } else if (q.type === 'single') {
+              if (a.choice === q.correct) score++;
+            } else if (q.type === 'multi') {
+              const correctSet = new Set(q.correct);
+              if (a.choices.size === correctSet.size && [...a.choices].every(c => correctSet.has(c))) score++;
+            } else if (q.type === 'sequence') {
+              if (a.slots.every((s, i) => s === q.correctOrder[i])) score++;
+            }
+          });
+          let msg = '';
+          if (score === totalQ) msg = "Perfect score! You're officially a certified AI Truth Detective.";
+          else if (score >= totalQ * 0.8) msg = "Strong work, Detective. Review the ones you missed and you'll have it locked down.";
+          else if (score >= totalQ * 0.6) msg = "Good progress! Go back through the lessons to sharpen the concepts you missed.";
+          else msg = "Every detective starts somewhere. Revisit the lessons and try again. You'll get there.";
+          html += `<div class="quiz-score-summary">
+            <div class="score-label">Your Score</div>
+            <div class="score-value">${score}/${totalQ}</div>
+            <div class="score-message">${escapeHtml(msg)}</div>
+            ${score === totalQ ? `<div class="score-badge">${c.badge.icon} ${escapeHtml(c.badge.title)}</div>` : ''}
+          </div>`;
+        }
+        html += `</div>`;
+        return html;
+      }
+
+      default:
+        return '';
+    }
+  }
+
+  function render() {
+    const isMobile = window.innerWidth <= 900;
+    const progressPct = (state.completedLessons.size / COURSE.lessons.length) * 100;
+
+    let sidebarCls = 'sidebar';
+    if (!state.sidebarOpen && !isMobile) sidebarCls += ' collapsed';
+    if (state.sidebarOpen && isMobile) sidebarCls += ' open';
+
+    let toggleCls = 'sidebar-toggle';
+    if (!state.sidebarOpen) toggleCls += ' shifted';
+    if (state.sidebarOpen && isMobile) toggleCls += ' sidebar-open';
+
+    let lessonsHtml = '';
+    COURSE.lessons.forEach((lesson, li) => {
+      if (li > state.unlockedUpTo) return;
+      let blocksHtml = '';
+      lesson.blocks.forEach((block, bi) => {
+        const blockKey = `${li}-${bi}`;
+        const visCls = state.visibleBlocks.has(blockKey) ? 'visible' : '';
+        blocksHtml += `<div class="block-container ${visCls}" data-block-key="${blockKey}">${renderBlock(block, li, bi)}</div>`;
+      });
+
+      const isLast = li === COURSE.lessons.length - 1;
+      const continueHtml = !isLast
+        ? `<button class="lesson-continue-btn" data-continue="${li}">Continue to Lesson ${li + 2}: ${escapeHtml(COURSE.lessons[li + 1].title)} <span class="continue-arrow">→</span></button>`
+        : state.completedLessons.has(COURSE.lessons.length - 1)
+          ? `<div class="lesson-continue-finish" style="cursor:pointer" data-scroll-complete><span class="continue-check">🧠</span> See Your Results ↓</div>`
+          : `<div class="lesson-continue-finish"><span class="continue-check">✔</span> Complete the exam above to finish the course</div>`;
+
+      lessonsHtml += `<section class="lesson-section lesson-enter" data-lesson-idx="${li}">
+        <div class="lesson-header">
+          <div class="lesson-number">Lesson ${li + 1}</div>
+          <h2 class="lesson-title">${escapeHtml(lesson.title)}</h2>
+          <div class="lesson-divider"></div>
+        </div>
+        ${blocksHtml}
+        <div class="lesson-continue-wrapper">${continueHtml}<div class="lesson-end-divider"></div></div>
+      </section>`;
+    });
+
+    let completeHtml = '';
+    if (state.completedLessons.has(COURSE.lessons.length - 1)) {
+      completeHtml = `<div class="course-complete">
+        <div class="brain-container">
+          <div class="brain-ring"></div>
+          <div class="brain-ring"></div>
+          <div class="brain-ring"></div>
+          <span class="brain-emoji">🧠</span>
+        </div>
+        <div class="complete-tagline">Course Complete</div>
+        <h2 class="complete-heading">Your Brain Just Leveled Up</h2>
+        <p class="complete-text">You started this course with a regular brain. Now you have a Thinking Brain, one that knows how to spot AI slop, ask the right questions, and use AI as a real thinking partner. Most adults don't have these skills yet. You do.</p>
+        <p class="complete-text">Use your toolkit. Stay curious. Stay skeptical. And remember: AI is a powerful tool, but YOU are the thinker.</p>
+        <div class="complete-badge-row">
+          <div class="complete-badge-item"><span>🛡️</span> Slop Spotter</div>
+          <div class="complete-badge-item"><span>🔍</span> Truth Detective</div>
+          <div class="complete-badge-item"><span>🧠</span> Thinking Brain</div>
+        </div>
+        <div class="complete-copyright">© 2026 CyplexAI. All Rights Reserved.<br>This course content, structure, frameworks, and methodology are proprietary<br>intellectual property of CyplexAI. Think WITH AI.™</div>
+      </div>`;
+    }
+
+    // Preserve textarea values before re-render
+    const savedTextareas = {};
+    document.querySelectorAll('.challenge-textarea').forEach((ta, i) => {
+      if (ta.value) savedTextareas[i] = ta.value;
+    });
+
+    document.getElementById('app').innerHTML = `
+      <aside class="${sidebarCls}">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">CyplexAI</div>
+          <div class="sidebar-course-title">${escapeHtml(COURSE.title)}</div>
+          <div class="sidebar-meta"><span>${COURSE.estimatedTime}</span><span>${COURSE.lessons.length} lessons</span></div>
+        </div>
+        <nav class="sidebar-nav">
+          ${COURSE.lessons.map((lesson, i) => {
+            const isLocked = i > state.unlockedUpTo;
+            let cls = 'nav-item';
+            if (i === state.activeLesson) cls += ' active';
+            if (state.completedLessons.has(i)) cls += ' completed';
+            if (isLocked) cls += ' locked';
+            return `<div class="${cls}" data-nav="${i}">
+              <span class="nav-dot">${isLocked ? '🔒' : ''}</span>
+              <span class="nav-label">${escapeHtml(lesson.title)}</span>
+            </div>`;
+          }).join('')}
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-progress-bar"><div class="sidebar-progress-fill" style="width:${progressPct}%"></div></div>
+          ${state.completedLessons.size} of ${COURSE.lessons.length} lessons complete
+        </div>
+      </aside>
+
+      <button class="${toggleCls}" id="sidebarToggle"${isMobile && state.sidebarOpen ? ' style="left:280px"' : ''}>${state.sidebarOpen ? '◀' : '▶'}</button>
+
+      <div class="top-progress ${!state.sidebarOpen ? 'expanded' : ''}">
+        <div class="top-progress-fill" style="width:${progressPct}%"></div>
+      </div>
+
+      <main class="main-content ${!state.sidebarOpen ? 'expanded' : ''}">
+        <div class="course-hero">
+          <div class="hero-badge">🔍 Junior Edition</div>
+          <div class="hero-eyebrow">${escapeHtml(COURSE.author)}</div>
+          <h1 class="hero-title">${escapeHtml(COURSE.title)}</h1>
+          <p class="hero-subtitle">${escapeHtml(COURSE.subtitle)}</p>
+          <div class="hero-meta-row">
+            <span class="hero-meta-item">⏱ ${COURSE.estimatedTime}</span>
+            <span class="hero-meta-item">📚 ${COURSE.lessons.length} lessons</span>
+            <span class="hero-meta-item">✔ Truth Detective certification</span>
+          </div>
+        </div>
+        ${lessonsHtml}
+        ${completeHtml}
+      </main>`;
+
+    // Equalize flip card heights after DOM update
+    requestAnimationFrame(equalizeFlipCards);
+
+    // Restore textarea values after re-render
+    document.querySelectorAll('.challenge-textarea').forEach((ta, i) => {
+      if (savedTextareas[i]) ta.value = savedTextareas[i];
+    });
+  }
+
+  // ============================================================
+  // EVENT HANDLING (delegation)
+  // ============================================================
+  document.addEventListener('click', function(e) {
+    // Sidebar toggle
+    if (e.target.closest('#sidebarToggle')) {
+      state.sidebarOpen = !state.sidebarOpen;
+      render();
+      return;
+    }
+
+    // Nav item
+    const navItem = e.target.closest('[data-nav]');
+    if (navItem) {
+      const idx = parseInt(navItem.dataset.nav);
+      if (idx <= state.unlockedUpTo) {
+        const el = document.querySelector(`[data-lesson-idx="${idx}"]`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.innerWidth <= 900) { state.sidebarOpen = false; render(); }
+      }
+      return;
+    }
+
+    // Continue button
+    const continueBtn = e.target.closest('[data-continue]');
+    if (continueBtn) {
+      const li = parseInt(continueBtn.dataset.continue);
+      const next = li + 1;
+      if (next < COURSE.lessons.length) {
+        state.unlockedUpTo = Math.max(state.unlockedUpTo, next);
+        state.completedLessons.add(li);
+        render();
+        setTimeout(() => {
+          const el = document.querySelector(`[data-lesson-idx="${next}"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      } else {
+        state.completedLessons.add(li);
+        render();
+      }
+      return;
+    }
+
+    // Accordion
+    const accTrigger = e.target.closest('[data-accordion]');
+    if (accTrigger) {
+      const aKey = accTrigger.dataset.accordion;
+      state.accordionOpen[aKey] = !state.accordionOpen[aKey];
+      render();
+      return;
+    }
+
+    // Tabs (accordion-style)
+    const tabAccBtn = e.target.closest('[data-tabacc]');
+    if (tabAccBtn) {
+      const tKey = tabAccBtn.dataset.tabacc;
+      state.activeTabs[tKey] = !state.activeTabs[tKey];
+      render();
+      return;
+    }
+
+    // Flip cards
+    const flipCard = e.target.closest('[data-flip]');
+    if (flipCard) {
+      const fKey = flipCard.dataset.flip;
+      if (state.flippedCards.has(fKey)) state.flippedCards.delete(fKey);
+      else state.flippedCards.add(fKey);
+      render();
+      return;
+    }
+
+    // Quiz (single-select)
+    const quizOpt = e.target.closest('[data-quiz]');
+    if (quizOpt && !quizOpt.classList.contains('answered')) {
+      const qKey = quizOpt.dataset.quiz;
+      const oi = parseInt(quizOpt.dataset.opt);
+      if (state.quizAnswers[qKey] === undefined) {
+        state.quizAnswers[qKey] = oi;
+        render();
+      }
+      return;
+    }
+
+    // Select-all toggle
+    const selAllOpt = e.target.closest('[data-selall]');
+    if (selAllOpt && !selAllOpt.classList.contains('answered')) {
+      const qKey = selAllOpt.dataset.selall;
+      const oi = parseInt(selAllOpt.dataset.opt);
+      if (!state.selectAllChoices[qKey]) state.selectAllChoices[qKey] = new Set();
+      if (state.selectAllChoices[qKey].has(oi)) state.selectAllChoices[qKey].delete(oi);
+      else state.selectAllChoices[qKey].add(oi);
+      render();
+      return;
+    }
+
+    // Select-all submit
+    const selAllSubmit = e.target.closest('[data-selall-submit]');
+    if (selAllSubmit) {
+      const qKey = selAllSubmit.dataset.selallSubmit;
+      state.selectAllSubmitted[qKey] = true;
+      render();
+      return;
+    }
+
+    // Mixed exam: match bank item click (select for click-to-place)
+    const mxBankItem = e.target.closest('[data-mx-bank-item]');
+    if (mxBankItem && !mxBankItem.classList.contains('used')) {
+      const mxKey = mxBankItem.dataset.mxBankItem;
+      const qi = parseInt(mxBankItem.dataset.mxQi);
+      const di = parseInt(mxBankItem.dataset.mxDi);
+      const mx = state.mixedExam[mxKey];
+      if (!mx || mx.submitted[qi]) return;
+      const a = mx.answers[qi];
+      a.selectedBank = (a.selectedBank === di) ? null : di;
+      render();
+      return;
+    }
+
+    // Mixed exam: match dropzone click (place selected bank item)
+    const mxDropzone = e.target.closest('[data-mx-dropzone]');
+    if (mxDropzone && mxDropzone.dataset.mxDtype === 'match') {
+      const mxKey = mxDropzone.dataset.mxDropzone;
+      const qi = parseInt(mxDropzone.dataset.mxQi);
+      const slot = parseInt(mxDropzone.dataset.mxSlot);
+      const mx = state.mixedExam[mxKey];
+      if (!mx || mx.submitted[qi]) return;
+      const a = mx.answers[qi];
+      if (a.selectedBank !== null && a.slots[slot] === null) {
+        a.slots[slot] = a.selectedBank;
+        a.selectedBank = null;
+      }
+      render();
+      return;
+    }
+
+    // Mixed exam: match remove
+    const mxRemove = e.target.closest('[data-mx-match-remove]');
+    if (mxRemove) {
+      const mxKey = mxRemove.dataset.mxMatchRemove;
+      const qi = parseInt(mxRemove.dataset.mxQi);
+      const slot = parseInt(mxRemove.dataset.mxSlot);
+      const mx = state.mixedExam[mxKey];
+      if (!mx || mx.submitted[qi]) return;
+      mx.answers[qi].slots[slot] = null;
+      render();
+      return;
+    }
+
+    // Mixed exam: fill-blank word bank click
+    const mxFillWord = e.target.closest('[data-mx-fill-word]');
+    if (mxFillWord && !mxFillWord.classList.contains('answered')) {
+      const mxKey = mxFillWord.dataset.mxFillWord;
+      const qi = parseInt(mxFillWord.dataset.mxQi);
+      const wi = parseInt(mxFillWord.dataset.mxWi);
+      const mx = state.mixedExam[mxKey];
+      if (!mx || mx.submitted[qi]) return;
+      mx.answers[qi].choice = (mx.answers[qi].choice === wi) ? null : wi;
+      render();
+      return;
+    }
+
+    // Mixed exam: single select
+    const mxSingle = e.target.closest('[data-mx-single]');
+    if (mxSingle && !mxSingle.classList.contains('answered')) {
+      const mxKey = mxSingle.dataset.mxSingle;
+      const qi = parseInt(mxSingle.dataset.mxQi);
+      const oi = parseInt(mxSingle.dataset.mxOi);
+      const mx = state.mixedExam[mxKey];
+      if (!mx || mx.answers[qi].choice !== null) return;
+      mx.answers[qi].choice = oi;
+      mx.submitted[qi] = true;
+      render();
+      // Check if all done, scroll to completion
+      const course = COURSE.lessons[COURSE.lessons.length - 1];
+      const examBlock = course.blocks.find(b => b.type === 'mixed-exam');
+      if (examBlock) {
+        const allDone = examBlock.content.questions.every((_, qqi) => mx.submitted[qqi]);
+        if (allDone) {
+          setTimeout(() => {
+            const el = document.querySelector('.course-complete');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 800);
+        }
+      }
+      return;
+    }
+
+    // Mixed exam: multi select toggle
+    const mxMulti = e.target.closest('[data-mx-multi]');
+    if (mxMulti && !mxMulti.classList.contains('answered')) {
+      const mxKey = mxMulti.dataset.mxMulti;
+      const qi = parseInt(mxMulti.dataset.mxQi);
+      const oi = parseInt(mxMulti.dataset.mxOi);
+      const mx = state.mixedExam[mxKey];
+      if (!mx || mx.submitted[qi]) return;
+      const choices = mx.answers[qi].choices;
+      if (choices.has(oi)) choices.delete(oi);
+      else choices.add(oi);
+      render();
+      return;
+    }
+
+    // Mixed exam: seq bank item click (place in next empty slot)
+    const mxSeqBank = e.target.closest('[data-mx-seq-bank]');
+    if (mxSeqBank && !mxSeqBank.classList.contains('used')) {
+      const mxKey = mxSeqBank.dataset.mxSeqBank;
+      const qi = parseInt(mxSeqBank.dataset.mxQi);
+      const ii = parseInt(mxSeqBank.dataset.mxIi);
+      const mx = state.mixedExam[mxKey];
+      if (!mx || mx.submitted[qi]) return;
+      const slots = mx.answers[qi].slots;
+      const nextEmpty = slots.indexOf(null);
+      if (nextEmpty !== -1) slots[nextEmpty] = ii;
+      render();
+      return;
+    }
+
+    // Mixed exam: seq dropzone click (place in specific slot)
+    const mxSeqDrop = e.target.closest('[data-mx-dropzone][data-mx-dtype="seq"]');
+    if (mxSeqDrop) {
+      // Handled by seq bank click putting in next empty
+      return;
+    }
+
+    // Mixed exam: seq remove
+    const mxSeqRemove = e.target.closest('[data-mx-seq-remove]');
+    if (mxSeqRemove) {
+      const mxKey = mxSeqRemove.dataset.mxSeqRemove;
+      const qi = parseInt(mxSeqRemove.dataset.mxQi);
+      const slot = parseInt(mxSeqRemove.dataset.mxSlot);
+      const mx = state.mixedExam[mxKey];
+      if (!mx || mx.submitted[qi]) return;
+      mx.answers[qi].slots[slot] = null;
+      render();
+      return;
+    }
+
+    // Mixed exam: submit (matching, multi, sequence, fill-blank)
+    const mxSubmit = e.target.closest('[data-mx-submit]');
+    if (mxSubmit) {
+      const mxKey = mxSubmit.dataset.mxSubmit;
+      const qi = parseInt(mxSubmit.dataset.mxQi);
+      const mx = state.mixedExam[mxKey];
+      if (!mx) return;
+      mx.submitted[qi] = true;
+      render();
+      // If all submitted, scroll to completion after brief delay
+      const course = COURSE.lessons[COURSE.lessons.length - 1];
+      const examBlock = course.blocks.find(b => b.type === 'mixed-exam');
+      if (examBlock) {
+        const allDone = examBlock.content.questions.every((_, qqi) => mx.submitted[qqi]);
+        if (allDone) {
+          setTimeout(() => {
+            const el = document.querySelector('.course-complete');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 800);
+        }
+      }
+      return;
+    }
+
+    // Scroll to completion screen
+    const scrollComplete = e.target.closest('[data-scroll-complete]');
+    if (scrollComplete) {
+      const el = document.querySelector('.course-complete');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Midpoint check option click
+    const mpOpt = e.target.closest('[data-mp]');
+    if (mpOpt && !mpOpt.classList.contains('answered')) {
+      const mpKey = mpOpt.dataset.mp;
+      const prefix = mpOpt.dataset.mpPrefix;
+      const qi = parseInt(mpOpt.dataset.mpQi);
+      const oi = parseInt(mpOpt.dataset.mpOi);
+      const qType = mpOpt.dataset.mpType;
+      const mp = state.midpoint[mpKey];
+      if (!mp) return;
+
+      if (prefix === 'p') {
+        if (qType === 'single' && mp.primaryAnswers[qi] === undefined) {
+          mp.primaryAnswers[qi] = oi;
+        } else if (qType === 'multi' && !mp.multiSubmitted[qi]) {
+          if (!mp.multiChoices[qi]) mp.multiChoices[qi] = new Set();
+          if (mp.multiChoices[qi].has(oi)) mp.multiChoices[qi].delete(oi);
+          else mp.multiChoices[qi].add(oi);
+        }
+      } else if (prefix === 'r') {
+        if (qType === 'single' && mp.retryAnswers[qi] === undefined) {
+          mp.retryAnswers[qi] = oi;
+        } else if (qType === 'multi' && !mp.retryMultiSubmitted[qi]) {
+          if (!mp.retryMultiChoices[qi]) mp.retryMultiChoices[qi] = new Set();
+          if (mp.retryMultiChoices[qi].has(oi)) mp.retryMultiChoices[qi].delete(oi);
+          else mp.retryMultiChoices[qi].add(oi);
+        }
+      }
+      render();
+      return;
+    }
+
+    // Midpoint check multi-select submit
+    const mpSubmit = e.target.closest('[data-mp-submit]');
+    if (mpSubmit) {
+      const mpKey = mpSubmit.dataset.mpSubmit;
+      const prefix = mpSubmit.dataset.mpPrefix;
+      const qi = parseInt(mpSubmit.dataset.mpQi);
+      const mp = state.midpoint[mpKey];
+      if (!mp) return;
+      if (prefix === 'p') mp.multiSubmitted[qi] = true;
+      else if (prefix === 'r') mp.retryMultiSubmitted[qi] = true;
+      render();
+      return;
+    }
+
+    // Challenge complete
+    const challengeBtn = e.target.closest('[data-challenge-done]');
+    if (challengeBtn) {
+      const cKey = challengeBtn.dataset.challengeDone;
+      state.challengeDone[cKey] = true;
+      render();
+      return;
+    }
+  });
+
+  // Drag and drop for matching and sequence
+  let dragData = null;
+  document.addEventListener('dragstart', function(e) {
+    const bankItem = e.target.closest('[data-mx-bank-item]');
+    if (bankItem && !bankItem.classList.contains('used')) {
+      dragData = { type: 'match', key: bankItem.dataset.mxBankItem, qi: parseInt(bankItem.dataset.mxQi), di: parseInt(bankItem.dataset.mxDi) };
+      e.dataTransfer.effectAllowed = 'move';
+      e.target.style.opacity = '0.5';
+      return;
+    }
+    const seqItem = e.target.closest('[data-mx-seq-bank]');
+    if (seqItem && !seqItem.classList.contains('used')) {
+      dragData = { type: 'seq', key: seqItem.dataset.mxSeqBank, qi: parseInt(seqItem.dataset.mxQi), ii: parseInt(seqItem.dataset.mxIi) };
+      e.dataTransfer.effectAllowed = 'move';
+      e.target.style.opacity = '0.5';
+      return;
+    }
+  });
+  document.addEventListener('dragend', function(e) {
+    e.target.style.opacity = '1';
+    dragData = null;
+    document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+  });
+  document.addEventListener('dragover', function(e) {
+    const dz = e.target.closest('[data-mx-dropzone]');
+    if (dz && dragData) {
+      e.preventDefault();
+      dz.classList.add('drag-over');
+    }
+  });
+  document.addEventListener('dragleave', function(e) {
+    const dz = e.target.closest('[data-mx-dropzone]');
+    if (dz) dz.classList.remove('drag-over');
+  });
+  document.addEventListener('drop', function(e) {
+    e.preventDefault();
+    const dz = e.target.closest('[data-mx-dropzone]');
+    if (!dz || !dragData) return;
+    dz.classList.remove('drag-over');
+    const mxKey = dz.dataset.mxDropzone;
+    const qi = parseInt(dz.dataset.mxQi);
+    const slot = parseInt(dz.dataset.mxSlot);
+    const dtype = dz.dataset.mxDtype;
+    const mx = state.mixedExam[mxKey];
+    if (!mx || mx.submitted[qi]) return;
+
+    if (dtype === 'match' && dragData.type === 'match' && dragData.key === mxKey && dragData.qi === qi) {
+      if (mx.answers[qi].slots[slot] === null) {
+        mx.answers[qi].slots[slot] = dragData.di;
+        mx.answers[qi].selectedBank = null;
+      }
+    }
+    if (dtype === 'seq' && dragData.type === 'seq' && dragData.key === mxKey && dragData.qi === qi) {
+      if (mx.answers[qi].slots[slot] === null) {
+        mx.answers[qi].slots[slot] = dragData.ii;
+      }
+    }
+    dragData = null;
+    render();
+  });
+
+  // ============================================================
+  // SCROLL HANDLING
+  // ============================================================
+  let scrollTicking = false;
+  window.addEventListener('scroll', function() {
+    if (!scrollTicking) {
+      requestAnimationFrame(() => {
+        // Block visibility
+        let changed = false;
+        document.querySelectorAll('.block-container').forEach(el => {
+          const key = el.dataset.blockKey;
+          if (key && !state.visibleBlocks.has(key)) {
+            if (el.getBoundingClientRect().top < window.innerHeight * 0.85) {
+              state.visibleBlocks.add(key);
+              el.classList.add('visible');
+              changed = true;
+            }
+          }
+        });
+
+        // Active lesson tracking
+        let currentLesson = 0;
+        document.querySelectorAll('[data-lesson-idx]').forEach(el => {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.4) {
+            currentLesson = parseInt(el.dataset.lessonIdx);
+          }
+        });
+        if (currentLesson !== state.activeLesson) {
+          state.activeLesson = currentLesson;
+          document.querySelectorAll('.nav-item').forEach((navEl, i) => {
+            navEl.classList.toggle('active', i === currentLesson);
+          });
+        }
+
+        scrollTicking = false;
+      });
+      scrollTicking = true;
+    }
+  }, { passive: true });
+
+  // ============================================================
+  // FLIP CARD HEIGHT EQUALIZATION
+  // ============================================================
+  function equalizeFlipCards() {
+    document.querySelectorAll('.flip-cards-grid').forEach(grid => {
+      const wrappers = grid.querySelectorAll('.flip-card-wrapper');
+      // Reset heights first so we can measure natural sizes
+      wrappers.forEach(w => {
+        w.style.minHeight = '';
+        const inner = w.querySelector('.flip-card-inner');
+        if (inner) inner.style.minHeight = '';
+        const front = w.querySelector('.flip-card-front');
+        const back = w.querySelector('.flip-card-back');
+        if (front) front.style.minHeight = '';
+        if (back) { back.style.minHeight = ''; back.style.position = 'relative'; }
+      });
+
+      // Measure the natural height of every face
+      let maxH = 0;
+      wrappers.forEach(w => {
+        const front = w.querySelector('.flip-card-front');
+        const back = w.querySelector('.flip-card-back');
+        const fh = front ? front.scrollHeight : 0;
+        const bh = back ? back.scrollHeight : 0;
+        maxH = Math.max(maxH, fh, bh);
+      });
+
+      // Apply the max height to all cards so they match
+      wrappers.forEach(w => {
+        w.style.minHeight = maxH + 'px';
+        const inner = w.querySelector('.flip-card-inner');
+        if (inner) inner.style.minHeight = maxH + 'px';
+        const front = w.querySelector('.flip-card-front');
+        const back = w.querySelector('.flip-card-back');
+        if (front) front.style.minHeight = maxH + 'px';
+        if (back) {
+          back.style.position = 'absolute';
+          back.style.minHeight = maxH + 'px';
+        }
+      });
+    });
+  }
+
+  // ============================================================
+  // INIT
+  // ============================================================
+  render();
+  equalizeFlipCards();
+  // Re-equalize on resize
+  window.addEventListener('resize', equalizeFlipCards);
+  // Trigger initial visibility check
+  setTimeout(() => window.dispatchEvent(new Event('scroll')), 100);
+  </script>
+</body>
+</html>
